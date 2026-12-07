@@ -1,0 +1,20 @@
+# Only the website itself is tracked. Everything else in this folder
+# (source photos, CV with private contact details, video renders, old drafts) stays local.
+/*
+!/index.html
+!/case/
+!/assets/
+!/README.md
+!/.gitignore
+!/.vercelignore
+
+# large originals and unused files inside assets/
+/assets/anime/
+/assets/*.png
+/assets/work/*.jpg
+/assets/og_full.jpg
+/assets/outro.webp
+/assets/work/digitalbank.webp
+/assets/work/wsk.webp
+
+.vercel

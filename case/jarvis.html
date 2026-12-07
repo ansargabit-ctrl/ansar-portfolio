@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jarvis — Ansar Gabit</title>
+<meta name="description" content="My personal assistant on Telegram. It runs 24/7 on my PC, plans my morning, makes short videos on its own and posts them when I tap a button.">
+<meta name="theme-color" content="#07080a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080a'/%3E%3Cpath d='M18 48 30 14h4l12 34h-7l-3-9H24l-3 9zm8-15h10l-5-15z' fill='%23fff'/%3E%3Crect x='44' y='42' width='7' height='7' fill='%2300d7c3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Michroma&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/case.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="cnav" aria-label="Case study"><a class="back" href="../index.html#garage" data-go>← <b>ANSAR<i>.</i>GO</b></a><span class="idx">CASE 03 / 03</span></nav>
+<main class="case" id="main">
+  <header class="c-hero">
+    <div class="kick">Case study 03</div>
+    <h1 class="os">Jarvis<em>.</em></h1>
+    <p class="lead">My personal assistant on Telegram. It runs 24/7 on my PC, plans my morning, makes short videos on its own and posts them when I tap a button.</p>
+    <div class="meta"><div>BUILT<b>With AI (Claude Code), directed by me</b></div><div>STACK<b>Python · Claude Code</b></div><div>YEAR<b>2026</b></div><div>WHERE<b>Telegram</b></div></div>
+  </header>
+  <div class="shotwrap rv" style="display:flex;justify-content:center"><div><div class="chat">
+  <div class="m">☀️ Good morning, Ansar. Fajr was at 06:12, Dhuhr is at 12:47.<br>−8°, light snow, wear the warm jacket.<br>2 messages came in overnight.<small>08:00</small></div>
+  <div class="m">🎬 Two ideas for today:<br>1. Why you forget why you walked into a room<br>2. The reward of patience<div class="btns"><span>Make #1</span><span>Make #2</span></div><small>10:00</small></div>
+  <div class="m me">make 1<small>10:02</small></div>
+  <div class="m">✅ Video ready (67 s).<div class="btns"><span>📸 Instagram</span><span>▶️ YouTube</span><span>✅ Both</span></div><small>10:48</small></div>
+</div><div class="chatcap">ILLUSTRATION · TIMES AND TEXT ARE EXAMPLES</div></div></div>
+  <section class="sec"><h2 class="os rv">Why</h2><div class="body rv"><p>I kept doing the same small things every day: checking prayer times and weather, thinking of video ideas, rendering, uploading. So I built something that does them for me and asks only when a decision is actually mine.</p></div></section>
+<section class="sec"><h2 class="os rv">What it does</h2><div class="body rv"><div class="feats"><div class="feat rv"><div class="n">01</div><h4>Morning briefing</h4><p>At 08:00: prayer times for the city I&#x27;m in (from the official Muftiyat API, using my live location), weather, and what I missed overnight.</p></div><div class="feat rv"><div class="n">02</div><h4>Video autopilot</h4><p>At 10:00 it pitches two short-video ideas. One tap and it writes, renders and voices the video, then sends it back to me.</p></div><div class="feat rv"><div class="n">03</div><h4>One-tap posting</h4><p>Buttons under each finished video post it to Instagram through the Graph API, to YouTube, or both.</p></div><div class="feat rv"><div class="n">04</div><h4>Always on</h4><p>Runs as a scheduled task with a heartbeat to healthchecks.io, so I get told if it goes offline.</p></div></div></div></section>
+<section class="sec"><h2 class="os rv">How it works</h2><div class="body rv"><p>A Python bridge long-polls the Telegram Bot API and hands each message to Claude Code with the right tools and context. Long jobs (rendering a video takes 30–60 minutes) run on a separate worker so chat stays responsive. Videos are rendered in a headless browser with three.js, voiced with neural TTS, and mixed with ffmpeg.</p>
+<div class="code"><span class="c"># the loop, simplified</span>
+<span class="k">while</span> <span class="t">True</span>:
+    <span class="k">for</span> update <span class="k">in</span> telegram.get_updates(offset):
+        job = route(update)            <span class="c"># chat, command, button, voice</span>
+        (video_worker <span class="k">if</span> job.long <span class="k">else</span> main_worker).put(job)
+    clock.tick()                       <span class="c"># 08:00 briefing, 10:00 ideas, heartbeat</span></div></div></section>
+
+  <section class="sec"><h2 class="os rv">Stack</h2><div class="body rv"><div class="stack"><span>PYTHON</span><span>TELEGRAM BOT API</span><span>CLAUDE CODE</span><span>INSTAGRAM GRAPH API</span><span>THREE.JS</span><span>FFMPEG</span><span>TTS</span></div></div></section>
+  <section class="sec"><h2 class="os rv">Honest notes</h2><div class="body rv"><ul class="notes"><li>Private by design: it only answers me, and guests get a limited mode.</li><li>Next: an offline alert to my phone and a web dashboard.</li></ul></div></section>
+  <a class="next" href="kiln.html" data-go><div class="kick">Next case</div><h3 class="os">Kiln →</h3></a>
+</main>
+<footer><span>© 2026 ANSAR GABIT</span><a href="../index.html" data-go>BACK TO THE SEASON ↑</a></footer>
+<script>
+// reveal on scroll + gentle tilt on the screenshot
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
+document.querySelectorAll(".rv").forEach((el) => io.observe(el));
+const br = document.querySelector(".browser");
+if (br && !matchMedia("(prefers-reduced-motion:reduce)").matches) addEventListener("scroll", () => {
+  const r = br.getBoundingClientRect(), k = Math.max(0, Math.min(1, 1 - r.top / innerHeight));
+  br.style.transform = `rotateX(${(1 - k) * 18}deg) scale(${0.9 + k * 0.1})`;
+}, { passive: true });
+dispatchEvent(new Event("scroll"));
+</script>
+<script src="../assets/js/fx.js"></script>
+</body>
+</html>

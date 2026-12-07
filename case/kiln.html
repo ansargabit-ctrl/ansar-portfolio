@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiln — Ansar Gabit</title>
+<meta name="description" content="A full-stack e-commerce demo for a ceramics studio, built to show a client what a real store with real orders feels like.">
+<meta name="theme-color" content="#07080a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080a'/%3E%3Cpath d='M18 48 30 14h4l12 34h-7l-3-9H24l-3 9zm8-15h10l-5-15z' fill='%23fff'/%3E%3Crect x='44' y='42' width='7' height='7' fill='%2300d7c3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Michroma&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/case.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="cnav" aria-label="Case study"><a class="back" href="../index.html#garage" data-go>← <b>ANSAR<i>.</i>GO</b></a><span class="idx">CASE 01 / 03</span></nav>
+<main class="case" id="main">
+  <header class="c-hero">
+    <div class="kick">Case study 01</div>
+    <h1 class="os">Kiln<em>.</em></h1>
+    <p class="lead">A full-stack e-commerce demo for a ceramics studio, built to show a client what a real store with real orders feels like.</p>
+    <div class="meta"><div>BUILT<b>With AI (Claude Code), directed by me</b></div><div>STACK<b>Next.js 15 · Neon Postgres</b></div><div>YEAR<b>2026</b></div><a href="https://kiln-store.vercel.app" target="_blank" rel="noopener" aria-label="kiln-store.vercel.app (opens in a new tab)"><div>LIVE<b>kiln-store.vercel.app ↗</b></div></a></div>
+  </header>
+  <div class="shotwrap rv"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>kiln-store.vercel.app</span></div><img src="../assets/work/kiln.webp" alt="Kiln screenshot"></div></div>
+  <section class="sec"><h2 class="os rv">The brief</h2><div class="body rv"><p>A client wanted to see what an online shop for handmade ceramics could look like before committing. Not a mockup: a store you can actually order from, with stock that runs out and an admin who ships orders.</p></div></section>
+<section class="sec"><h2 class="os rv">What I built</h2><div class="body rv"><div class="feats"><div class="feat rv"><div class="n">01</div><h4>Catalog &amp; cart</h4><p>Product pages, a cart that survives reloads, a free-shipping threshold, low-stock and sold-out states.</p></div><div class="feat rv"><div class="n">02</div><h4>Safe checkout</h4><p>Checkout runs in one database transaction with SELECT … FOR UPDATE. Prices are recomputed on the server and stock can never oversell.</p></div><div class="feat rv"><div class="n">03</div><h4>Admin dashboard</h4><p>Revenue KPIs, an order-status workflow where cancelling restocks the items, and inline inventory editing.</p></div><div class="feat rv"><div class="n">04</div><h4>Generated imagery</h4><p>Every product image is a generated SVG (shape + glaze + seeded speckle), so it stays crisp at any size.</p></div></div></div></section>
+<section class="sec"><h2 class="os rv">How it works</h2><div class="body rv"><p>Next.js 15 App Router with server components and server actions, so most of the store renders on the server and mutations never touch a client-side API. Postgres on Neon holds products, orders, order items and newsletter subscribers.</p>
+<div class="code"><span class="c">-- checkout, simplified</span>
+<span class="k">BEGIN</span>;
+<span class="k">SELECT</span> id, price, stock <span class="k">FROM</span> products <span class="k">WHERE</span> id = <span class="k">ANY</span>($1) <span class="k">FOR UPDATE</span>;
+<span class="c">-- recompute the total from these rows, never from the client</span>
+<span class="k">UPDATE</span> products <span class="k">SET</span> stock = stock - $qty <span class="k">WHERE</span> id = $id <span class="k">AND</span> stock >= $qty;
+<span class="k">COMMIT</span>;</div></div></section>
+
+  <section class="sec"><h2 class="os rv">Stack</h2><div class="body rv"><div class="stack"><span>NEXT.JS 15</span><span>REACT 19</span><span>SERVER ACTIONS</span><span>TYPESCRIPT</span><span>NEON POSTGRES</span><span>VERCEL</span></div></div></section>
+  <section class="sec"><h2 class="os rv">Honest notes</h2><div class="body rv"><ul class="notes"><li>Payments are simulated: the order flow is real, the card charge isn&#x27;t.</li><li>Next step would be Stripe and email receipts.</li></ul></div></section>
+  <a class="next" href="talda.html" data-go><div class="kick">Next case</div><h3 class="os">Talda →</h3></a>
+</main>
+<footer><span>© 2026 ANSAR GABIT</span><a href="../index.html" data-go>BACK TO THE SEASON ↑</a></footer>
+<script>
+// reveal on scroll + gentle tilt on the screenshot
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
+document.querySelectorAll(".rv").forEach((el) => io.observe(el));
+const br = document.querySelector(".browser");
+if (br && !matchMedia("(prefers-reduced-motion:reduce)").matches) addEventListener("scroll", () => {
+  const r = br.getBoundingClientRect(), k = Math.max(0, Math.min(1, 1 - r.top / innerHeight));
+  br.style.transform = `rotateX(${(1 - k) * 18}deg) scale(${0.9 + k * 0.1})`;
+}, { passive: true });
+dispatchEvent(new Event("scroll"));
+</script>
+<script src="../assets/js/fx.js"></script>
+</body>
+</html>

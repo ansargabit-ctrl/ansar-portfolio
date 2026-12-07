@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talda — Ansar Gabit</title>
+<meta name="description" content="Shows which chapter of which textbook, in which language edition, is failing students, and turns that into evidence-backed fixes. Built for the Zhambyl Hub hackathon case “Data-Driven Curriculum”.">
+<meta name="theme-color" content="#07080a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080a'/%3E%3Cpath d='M18 48 30 14h4l12 34h-7l-3-9H24l-3 9zm8-15h10l-5-15z' fill='%23fff'/%3E%3Crect x='44' y='42' width='7' height='7' fill='%2300d7c3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Michroma&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/case.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="cnav" aria-label="Case study"><a class="back" href="../index.html#garage" data-go>← <b>ANSAR<i>.</i>GO</b></a><span class="idx">CASE 02 / 03</span></nav>
+<main class="case" id="main">
+  <header class="c-hero">
+    <div class="kick">Case study 02</div>
+    <h1 class="os">Talda<em>.</em></h1>
+    <p class="lead">Shows which chapter of which textbook, in which language edition, is failing students, and turns that into evidence-backed fixes. Built for the Zhambyl Hub hackathon case “Data-Driven Curriculum”.</p>
+    <div class="meta"><div>BUILT<b>With AI, for the Zhambyl Hub hackathon</b></div><div>STACK<b>FastAPI · Postgres · Gemini</b></div><div>YEAR<b>2026</b></div><a href="https://talda-mvp.vercel.app" target="_blank" rel="noopener" aria-label="talda-mvp.vercel.app (opens in a new tab)"><div>LIVE<b>talda-mvp.vercel.app ↗</b></div></a></div>
+  </header>
+  <div class="shotwrap rv"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>talda-mvp.vercel.app</span></div><img src="../assets/work/talda.webp" alt="Talda screenshot"></div></div>
+  <section class="sec"><h2 class="os rv">The problem</h2><div class="body rv"><p>Methodologists see that students fail a topic, but not why. Is it the textbook, the Kazakh translation, a weak earlier topic, or just a village school with fewer hours? Talda answers that from test results.</p></div></section>
+<section class="sec"><h2 class="os rv">What it does</h2><div class="body rv"><div class="feats"><div class="feat rv"><div class="n">01</div><h4>Misconception diagnostics</h4><p>Every wrong answer option is linked to a specific mistake, so the app shows why a topic fails, not just that it fails.</p></div><div class="feat rv"><div class="n">02</div><h4>Fair comparison</h4><p>Adjusts for city/village, small schools, language and past results, with 95% confidence intervals.</p></div><div class="feat rv"><div class="n">03</div><h4>Language-gap detector</h4><p>Finds chapters where the Kazakh edition does much worse than the Russian one: translation or terminology problems.</p></div><div class="feat rv"><div class="n">04</div><h4>Root causes &amp; hours</h4><p>Shows which weak earlier topic drags down later ones, and redistributes the same 102 hours for the best expected result.</p></div><div class="feat rv"><div class="n">05</div><h4>AI memo &amp; item bank</h4><p>Gemini writes findings memos in Russian or Kazakh and tags new test questions with the mistakes each option reveals.</p></div><div class="feat rv"><div class="n">06</div><h4>Roles</h4><p>Methodologists see the whole region and manage schools; teachers upload and see only their own school.</p></div></div></div></section>
+<section class="sec"><h2 class="os rv">How it works</h2><div class="body rv"><p>A FastAPI backend handles auth, schools, uploads, the item bank and Gemini calls. The analytics engine runs in the browser. Locally it runs on SQLite; on Vercel it uses Neon Postgres, since serverless functions don't keep files. Uploads accept CSV, .xlsx and .csv.gz in three formats, from a teacher's simple sheet to a full regional dataset.</p></div></section>
+
+  <section class="sec"><h2 class="os rv">Stack</h2><div class="body rv"><div class="stack"><span>PYTHON</span><span>FASTAPI</span><span>JAVASCRIPT</span><span>POSTGRES</span><span>GEMINI 2.5</span><span>RU / KZ</span><span>VERCEL</span></div></div></section>
+  <section class="sec"><h2 class="os rv">Honest notes</h2><div class="body rv"><ul class="notes"><li>The demo data is synthetic: 82 generated schools with planted patterns, and the app finds all of them.</li><li>Root causes and hour effects are correlations; they should be confirmed with a pilot in a few schools.</li></ul></div></section>
+  <a class="next" href="jarvis.html" data-go><div class="kick">Next case</div><h3 class="os">Jarvis →</h3></a>
+</main>
+<footer><span>© 2026 ANSAR GABIT</span><a href="../index.html" data-go>BACK TO THE SEASON ↑</a></footer>
+<script>
+// reveal on scroll + gentle tilt on the screenshot
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
+document.querySelectorAll(".rv").forEach((el) => io.observe(el));
+const br = document.querySelector(".browser");
+if (br && !matchMedia("(prefers-reduced-motion:reduce)").matches) addEventListener("scroll", () => {
+  const r = br.getBoundingClientRect(), k = Math.max(0, Math.min(1, 1 - r.top / innerHeight));
+  br.style.transform = `rotateX(${(1 - k) * 18}deg) scale(${0.9 + k * 0.1})`;
+}, { passive: true });
+dispatchEvent(new Event("scroll"));
+</script>
+<script src="../assets/js/fx.js"></script>
+</body>
+</html>

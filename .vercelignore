@@ -1,0 +1,13 @@
+# publish only the site itself
+/*
+!index.html
+!case
+!assets
+case/build.py
+assets/anime
+assets/*.png
+assets/work/*.jpg
+assets/outro.webp
+assets/og_full.jpg
+assets/work/digitalbank.webp
+assets/work/wsk.webp
