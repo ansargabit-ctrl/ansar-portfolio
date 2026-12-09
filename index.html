@@ -53,13 +53,13 @@ nav .logo{font-size:28px;letter-spacing:.02em}
 /* ---------- hero: pinned, the can plays as you scroll ---------- */
 #hero{position:relative;height:520vh}
 #hero .stage{position:sticky;top:0;height:100vh;overflow:hidden}
-#hero h1{position:absolute;left:0;right:0;top:9vh;text-align:center;font-size:clamp(72px,12.5vw,210px);transition:opacity .4s var(--e);color:var(--white);z-index:1;text-shadow:0 6px 0 rgba(0,0,0,.25)}
+#hero h1{position:absolute;left:0;right:0;top:9vh;text-align:center;font-size:clamp(72px,12.5vw,210px);will-change:opacity;color:var(--white);z-index:1;text-shadow:0 6px 0 rgba(0,0,0,.25)}
 #hero h1 .d{color:var(--neon)}
-.strip{position:absolute;left:-5vw;right:-5vw;top:64%;height:min(26vh,220px);transform:translateY(-30%) rotate(-3deg);z-index:2;filter:drop-shadow(0 10px 0 rgba(0,0,0,.35))}
+.strip{position:absolute;left:-5vw;right:-5vw;top:64%;height:min(26vh,220px);transform:translateY(-30%) rotate(-3deg);z-index:2}
 .strip svg{position:absolute;inset:0;width:100%;height:100%}
-.strip .mq{position:absolute;inset:18% 0;overflow:hidden;display:flex;align-items:center;mix-blend-mode:multiply}
-.strip .mq div{white-space:nowrap;font:400 clamp(60px,10vw,150px) "Permanent Marker";color:#0f8a0f;opacity:.65;will-change:transform}
-#can{position:absolute;left:50%;top:50%;height:min(92vh,1100px);aspect-ratio:3/4;transform:translate(-50%,-48%);z-index:3}
+.strip .mq{position:absolute;inset:18% 0;overflow:hidden;display:flex;align-items:center}
+.strip .mq div{white-space:nowrap;font:400 clamp(60px,10vw,150px) "Permanent Marker";color:#13a313;will-change:transform}
+#can{position:absolute;will-change:contents;left:50%;top:50%;height:min(92vh,1100px);aspect-ratio:3/4;transform:translate(-50%,-48%);z-index:3}
 #hero .cap{position:absolute;z-index:4;max-width:300px;opacity:0;transition:opacity .5s var(--e),transform .5s var(--e);transform:translateY(20px)}
 #hero .cap.on{opacity:1;transform:none}
 #hero .cap h3{font-size:clamp(28px,2.6vw,42px);margin:6px 0 10px}
@@ -140,7 +140,7 @@ nav .logo{font-size:28px;letter-spacing:.02em}
 .ceil{top:calc(var(--H) / -2);transform:rotateX(90deg);background:#169b16}
 .wall::before,.wall::after{content:"";position:absolute;left:0;right:0;height:16%;background:var(--neon)}
 .wall::before{top:0}.wall::after{bottom:0}
-.art{position:absolute;top:18%;height:64%;aspect-ratio:4/5;display:block;border:6px solid var(--white);box-shadow:0 0 0 3px var(--neon);background:var(--bg2);overflow:hidden;transition:box-shadow .25s}
+.art{position:absolute;top:18%;height:64%;aspect-ratio:4/5;transform:translateZ(4px);display:block;border:6px solid var(--white);box-shadow:0 0 0 3px var(--neon);background:var(--bg2);overflow:hidden;transition:box-shadow .25s}
 .art img{width:100%;height:100%;object-fit:cover;object-position:top}
 .art span{position:absolute;left:0;right:0;bottom:0;padding:8px 10px;background:linear-gradient(transparent,rgba(10,8,24,.95));font:400 22px "Permanent Marker";color:var(--white)}
 .art span small{display:block;font:700 10px "Space Mono";color:var(--neon)}
@@ -328,36 +328,48 @@ splat("50%", "10%", 60, "#1a1440", $("#gallery .stage"), { o: 0.9 });
 splat("10%", "40%", 30, "#d42fe0", $("#contact"), { o: 0.7 });
 splat("88%", "30%", 44, "#2bff2b", $("#contact"), { drip: 1 });
 
-/* ---------- hero: preload the frames, then scrub them with scroll ---------- */
-const N = 120, frames = new Array(N), can = $("#can"), cx = can.getContext("2d");
-let loaded = 0, shown = -1;
+/* ---------- hero: preload + pre-decode every frame, then glide through them ---------- */
+const N = 120, frames = new Array(N), can = $("#can"), cx = can.getContext("2d", { alpha: true });
+let loaded = 0, drawnKey = "", canW = 0;
 const src = (i) => `assets/can/f_${String(i + 1).padStart(3, "0")}.webp`;
-function sizeCan() { const r = can.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); can.width = Math.round(r.width * d); can.height = Math.round(r.height * d); shown = -1; }
-function drawFrame(i) {
-  let k = i; while (k > 0 && !frames[k]) k--; // nearest loaded frame below
-  const im = frames[k]; if (!im || k === shown) return; shown = k;
-  cx.clearRect(0, 0, can.width, can.height); cx.drawImage(im, 0, 0, can.width, can.height);
+function sizeCan() { // only when the width really changes (phone address bars change the height all the time)
+  const r = can.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1), w = Math.round(r.width * d);
+  if (w === canW || !w) return; canW = w; can.width = w; can.height = Math.round(r.height * d); drawnKey = "";
 }
-const order = [...Array(N).keys()].sort((a, b) => (a % 8) - (b % 8) || a - b); // coarse first, then fill in
+function nearest(i) { // the closest frame that's ready, looking both ways
+  for (let k = 0; k < N; k++) { if (frames[i - k]) return i - k; if (frames[i + k]) return i + k; }
+  return -1;
+}
+function drawFrame(f) { // f is fractional: blend frame i into i+1 for motion as smooth as video
+  const i = Math.floor(f), t = f - i, a = nearest(i), b = t > 0.02 && i + 1 < N && frames[i + 1] ? i + 1 : -1;
+  const key = a + ":" + (b < 0 ? 0 : Math.round(t * 20));
+  if (a < 0 || key === drawnKey) return; drawnKey = key;
+  cx.clearRect(0, 0, can.width, can.height);
+  cx.globalAlpha = 1; cx.drawImage(frames[a], 0, 0, can.width, can.height);
+  if (b >= 0) { cx.globalAlpha = t; cx.drawImage(frames[b], 0, 0, can.width, can.height); cx.globalAlpha = 1; }
+}
 let finishedLoader = false;
-function loadOne(i) {
-  return new Promise((res) => { const im = new Image(); im.decoding = "async"; im.onload = () => { frames[i] = im; loaded++; res(); }; im.onerror = res; im.src = src(i); });
+const finishLoader = () => { if (finishedLoader) return; finishedLoader = true; sizeCan(); kick(); setTimeout(() => $("#loader").classList.add("done"), 250); };
+async function loadOne(i) {
+  try {
+    const r = await fetch(src(i)); const blob = await r.blob();
+    frames[i] = "createImageBitmap" in window ? await createImageBitmap(blob) : await new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.src = URL.createObjectURL(blob); });
+  } catch (e) {}
+  loaded++;
 }
 (async () => {
   const pct = $("#pct"), fill = $("#loader .tag span");
-  const pool = 6; let idx = 0;
-  const worker = async () => { while (idx < order.length) { const i = order[idx++]; await loadOne(i);
-    const p = Math.round((loaded / N) * 100); pct.textContent = `SHAKING THE CAN… ${p}%`; fill.style.clipPath = `inset(0 ${100 - p}% 0 0)`;
-    if (!finishedLoader && loaded >= 24 && frames[0]) { finishedLoader = true; setTimeout(() => $("#loader").classList.add("done"), 350); sizeCan(); tick(true); } } };
-  await Promise.all(Array.from({ length: pool }, worker));
-  if (!finishedLoader) { finishedLoader = true; $("#loader").classList.add("done"); sizeCan(); }
-  tick(true);
+  let idx = 0;
+  const worker = async () => { while (idx < N) { await loadOne(idx++);
+    const p = Math.round((loaded / N) * 100); pct.textContent = `SHAKING THE CAN… ${p}%`; fill.style.clipPath = `inset(0 ${100 - p}% 0 0)`; } };
+  await Promise.all(Array.from({ length: 6 }, worker)); // in order, six at a time: no jumping between far frames
+  finishLoader();
 })();
-setTimeout(() => { if (!finishedLoader) { finishedLoader = true; $("#loader").classList.add("done"); sizeCan(); tick(true); } }, 6000); // never block the page
+setTimeout(finishLoader, 9000); // a very slow connection still gets the page; missing frames fill in as they arrive
 
 // exploded-view callouts: Blender exported each part's screen position for every frame (assets/can/parts.json)
 const PARTS = [["Nozzle", "React · Next.js"], ["Neck", "TypeScript"], ["Dome", "Go APIs"], ["Ball", "Postgres"], ["Base", "Docker · Vercel"]];
-let PTS = null; fetch("assets/can/parts.json").then((r) => r.json()).then((d) => { PTS = d; tick(true); }).catch(() => {});
+let PTS = null; fetch("assets/can/parts.json").then((r) => r.json()).then((d) => { PTS = d; lastShown = -1; kick(); }).catch(() => {});
 const partsEl = $("#parts");
 partsEl.innerHTML = '<svg aria-hidden="true">' + PARTS.map(() => '<line x1="0" y1="0" x2="0" y2="0" opacity="0"/><circle r="4" opacity="0"/>').join("") + "</svg>" +
   PARTS.map(([n, t]) => `<div class="pt"><b>${t}</b><small>${n.toUpperCase()}</small></div>`).join("");
@@ -381,22 +393,29 @@ function placeParts(fi) {
 /* ---------- scroll-driven work (one listener, one rAF) ---------- */
 const hero = $("#hero"), caps = $$("#hero .cap"), mq = $("#mq"), nav = $("#nav"), hint = $("#hint");
 const room = $("#room"), gal = $("#gallery");
-let lastP = -1, raf = 0;
+let raf = 0, cur = 0, gCur = 0, lastShown = -1;
 function heroP() { const r = hero.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); }
-function tick(force) {
+function galP() { const r = gal.getBoundingClientRect(); return { p: clamp(-r.top / (r.height - innerHeight)), vis: r.bottom > -200 && r.top < innerHeight + 200 }; }
+function kick() { if (!raf) raf = requestAnimationFrame(tick); }
+function tick() {
   raf = 0;
-  const p = heroP();
-  if (force || p !== lastP) {
-    lastP = p;
-    const fi = Math.min(N - 1, Math.floor(p * (N - 1) + 0.5));
-    drawFrame(fi); placeParts(fi);
-    $("#hero h1").style.opacity = 1 - clamp((p - 0.12) / 0.1) * 0.8 + clamp((p - 0.92) / 0.06) * 0.8;
-    caps.forEach((c) => c.classList.toggle("on", p >= +c.dataset.a && p < +c.dataset.b));
-    hint.style.opacity = p > 0.03 ? 0 : 1;
-    mq.style.transform = `translateX(${-p * 1600}px)`;
+  const target = heroP();
+  cur += (target - cur) * (Math.abs(target - cur) > 0.25 ? 1 : 0.14); // glide; jump straight there after a big skip
+  if (Math.abs(target - cur) < 0.0004) cur = target;
+  if (cur !== lastShown) {
+    lastShown = cur;
+    const f = cur * (N - 1);
+    drawFrame(f); placeParts(Math.round(f));
+    $("#hero h1").style.opacity = (1 - clamp((cur - 0.12) / 0.1) * 0.8 + clamp((cur - 0.92) / 0.06) * 0.8).toFixed(3);
+    caps.forEach((c) => c.classList.toggle("on", cur >= +c.dataset.a && cur < +c.dataset.b));
+    hint.style.opacity = cur > 0.03 ? 0 : 1;
+    mq.style.transform = `translate3d(${(-cur * 1600).toFixed(1)}px,0,0)`;
   }
-  nav.classList.toggle("solid", scrollY > innerHeight * 0.5 && heroP() >= 1);
-  if (!MOBILE) corridor();
+  nav.classList.toggle("solid", target >= 1);
+  let moving = cur !== target;
+  if (!MOBILE) { const g = galP(); if (g.vis) { gCur += (g.p - gCur) * 0.12; if (Math.abs(g.p - gCur) < 0.0003) gCur = g.p; else moving = true;
+      room.style.transform = `translate3d(0,0,${(gCur * (L - 900) + 420).toFixed(1)}px)`; } }
+  if (moving) raf = requestAnimationFrame(tick);
 }
 
 /* ---------- gallery: a corridor of works, walked by scroll ---------- */
@@ -427,17 +446,9 @@ else {
     <div class="wall rw" style="transform:rotateY(90deg) rotateY(180deg) translateX(-${L}px)">${right.map((w, i) => artHTML(w, i, L - 300 - (i + 1) * step + 80)).join("")}</div>
     <div class="back" style="transform:translateZ(-${L}px)"><div><div class="mk" style="font-size:110px;color:#2bff2b">END OF<br>THE WALL</div><div class="lbl">more on github.com/ansargabit-ctrl</div></div></div>`;
 }
-let lastG = -1;
-function corridor() {
-  const r = gal.getBoundingClientRect();
-  if (r.bottom < 0 || r.top > innerHeight) return;
-  const p = clamp(-r.top / (r.height - innerHeight)), z = p * (L - 900);
-  if (Math.abs(p - lastG) < 1e-4) return; lastG = p;
-  room.style.transform = `translate3d(0,0,${(z + 420).toFixed(1)}px)`;
-}
-addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => tick(false)); }, { passive: true });
-addEventListener("resize", () => { sizeCan(); tick(true); });
-document.fonts.ready.then(() => tick(true));
+addEventListener("scroll", kick, { passive: true });
+addEventListener("resize", () => { sizeCan(); lastShown = -1; kick(); });
+document.fonts.ready.then(() => { lastShown = -1; kick(); });
 
 /* ---------- about statement + reveals ---------- */
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.25 });
