@@ -1,6 +1,6 @@
-# ANSAR.GO — Developer Season 2026
+# ANSAR.GO — street edition
 
-My portfolio, built like a Formula 1 season: one year of learning to code, told as a race.
+My portfolio as a street-art wall: a 3D spray can you scrub with the scrollbar, neon spray, torn paper and a gallery corridor you walk through.
 
 **Live:** https://ansar-portfolio-seven.vercel.app
 
@@ -8,19 +8,17 @@ My portfolio, built like a Formula 1 season: one year of learning to code, told 
 
 ## What's inside
 
-- **Lights-out intro** — the `ANSAR.GO` logo decodes from code glyphs, five red lights count the loading, then the logo flies into the nav.
-- **Hero** — a portrait that glitch-swaps into ASCII, an x-ray lens under the cursor, a depth-mapped 3D tilt, and a name set in a variable font that widens near the cursor.
-- **The season so far** — a three.js circuit where a procedural race car drives one lap per scroll, with month boards, a chase camera and a "lap complete" finish.
-- **Journey** — a 3D tunnel of chapters, from my first commit in February to Go in October.
-- **Pit wall** — a bento dashboard: my GitHub contribution calendar, the latest push (live from the GitHub API), Taraz local time, what I'm building now and a CV download.
-- **From the terminal** — a working shell: try `help`, `projects`, `neofetch`, `sudo hire ansar`.
-- **Garage** — projects split honestly into *hand-coded* and *built with AI*, in a sideways pit lane with view-transition case studies.
-- **Extras** — telemetry HUD (scroll speed as km/h), day/night race mode, skid-mark cursor, sound (off by default), and a mini game behind the Konami code.
+- **Scroll-scrubbed 3D hero** — a spray can tagged `ANSAR.GO`, modelled and rendered in Blender (120 frames). Scrolling plays it like video: it spins, pops its cap, comes apart into an exploded view and sprays neon paint. Blender also exported every part's screen position per frame, so the labels (Go APIs, TypeScript, React, Postgres, Docker) track the parts exactly.
+- **Statement** — big staggered type with neon wet-paint words.
+- **Stack tabs** — Go / TypeScript / React / Postgres / AI tools, each with real projects and dates.
+- **Gallery of works** — a CSS 3D corridor you walk through by scrolling, projects hung on the walls (hand-coded and built-with-AI labelled honestly).
+- **Contact** — a neon form that opens your mail app, plus Telegram and GitHub.
+- **Hold the mouse anywhere to spray paint.**
 
 ## Stack
 
 Plain HTML, CSS and JavaScript — no framework, no build step.
-[three.js](https://threejs.org) for the 3D scenes, [Lenis](https://lenis.darkroom.engineering) for smooth scrolling, deployed on Vercel.
+Blender for the hero render, CSS 3D for the corridor, [Lenis](https://lenis.darkroom.engineering) for smooth scrolling, deployed on Vercel.
 
 Performance matters as much as the effects: everything redraws only when it changes, off-screen animation pauses, and slower devices drop into a lite mode automatically.
 

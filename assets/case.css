@@ -76,3 +76,12 @@ footer{padding:26px 40px;display:flex;justify-content:space-between;font:600 10p
 @view-transition{navigation:auto}
 .browser img,.chat{view-transition-name:case-shot}
 ::view-transition-group(case-shot){animation-duration:.6s;animation-timing-function:cubic-bezier(.7,0,.2,1)}
+
+/* v5 street palette */
+:root{--teal:#2bff2b;--teal-d:#2bff2b;--night:#120d2b;--ink:#0a0818}
+html,body{background:#120d2b}
+.cnav{background:linear-gradient(rgba(18,13,43,.92),rgba(18,13,43,0))}
+.cnav .back b{font-family:"Rubik Wet Paint",cursive}
+.c-hero h1,.sec h2,.next h3,.feat h4{font-family:"Permanent Marker",cursive;font-weight:400;text-transform:none}
+.tile,.feat,.browser{background:#0b0820}
+.btn,.t-cv{background:#2bff2b;color:#0a0818}

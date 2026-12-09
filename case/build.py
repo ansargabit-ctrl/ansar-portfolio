@@ -3,7 +3,7 @@
 import html, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Michroma&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">'
+FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Rubik+Wet+Paint&family=Oswald:wght@500;700&family=Michroma&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">'
 ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080a'/%3E%3Cpath d='M18 48 30 14h4l12 34h-7l-3-9H24l-3 9zm8-15h10l-5-15z' fill='%23fff'/%3E%3Crect x='44' y='42' width='7' height='7' fill='%2300d7c3'/%3E%3C/svg%3E"
 
 CASES = [
