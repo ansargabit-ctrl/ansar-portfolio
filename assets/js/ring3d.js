@@ -15,9 +15,9 @@ function init() {
   document.documentElement.classList.add("gl-gallery");
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(1.5, devicePixelRatio || 1)); renderer.outputColorSpace = THREE.SRGBColorSpace;
-  const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x0b0b0c, 8, 17);
+  const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x06070a, 8, 17);
   const cam = new THREE.PerspectiveCamera(46, 1, 0.1, 60);
-  const ORANGE = 0xff4f12, R = 9, STEP = 0.46, PW = 3.4, PH = 2.3;
+  const ORANGE = 0x3d66ff, R = 9, STEP = 0.46, PW = 3.4, PH = 2.3;
 
   function textTex(lines, w, h) {
     const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d");
@@ -29,14 +29,14 @@ function init() {
   WORKS.forEach((w, i) => {
     const a = -i * STEP, g = new THREE.Group();
     g.position.set(Math.sin(a) * R, 0, -Math.cos(a) * R); g.lookAt(0, 0, 0); ring.add(g);
-    const pic = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH), new THREE.MeshBasicMaterial({ color: 0x18181b })); g.add(pic);
-    const edge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(PW + 0.08, PH + 0.08)), new THREE.LineBasicMaterial({ color: 0x5a5a60 })); edge.position.z = 0.002; g.add(edge);
+    const pic = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH), new THREE.MeshBasicMaterial({ color: 0x121520 })); g.add(pic);
+    const edge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(PW + 0.08, PH + 0.08)), new THREE.LineBasicMaterial({ color: 0x4a5168 })); edge.position.z = 0.002; g.add(edge);
     loader.load(w[2], (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
       const ia = t.image.width / t.image.height, pa = PW / PH;
       if (ia > pa) { t.repeat.set(pa / ia, 1); t.offset.set((1 - pa / ia) / 2, 0); } else { t.repeat.set(1, ia / pa); t.offset.set(0, 1 - ia / pa); }
       pic.material = new THREE.MeshBasicMaterial({ map: t }); idle(() => renderer.initTexture(t)); kick(); });
     const n = String(i + 1).padStart(2, "0");
-    const label = new THREE.Mesh(new THREE.PlaneGeometry(PW, 0.5), new THREE.MeshBasicMaterial({ transparent: true, map: textTex([[w[0], '600 46px "Geist"', "#f2f2f2", 40], [n + " / " + w[1], '400 22px "Geist Mono", monospace', "#8d8d94", 92]], 1024, 150) }));
+    const label = new THREE.Mesh(new THREE.PlaneGeometry(PW, 0.5), new THREE.MeshBasicMaterial({ transparent: true, map: textTex([[w[0], '600 46px "Geist"', "#f2f2f2", 40], [n + " / " + w[1], '400 22px "Geist Mono", monospace', "#8a91a3", 92]], 1024, 150) }));
     label.position.set(0, -PH / 2 - 0.36, 0); g.add(label);
     pic.userData.i = i; hits.push(pic); cards.push({ g, edge, lift: 0, target: 0 });
   });
@@ -67,7 +67,7 @@ function init() {
     const t = targetP() * total, d = t - rot; rot += d * (window.__lenis ? 1 : 0.3); if (Math.abs(d) < 0.0005) rot = t; else moving = true;
     sx += (mx - sx) * 0.08; sy += (my - sy) * 0.08; if (Math.abs(mx - sx) + Math.abs(my - sy) > 0.001) moving = true;
     cards.forEach((c) => { const k = c.target - c.lift; if (Math.abs(k) > 0.001) { c.lift += k * 0.18; moving = true; } else c.lift = c.target;
-      c.g.scale.setScalar(1 + c.lift * 0.07); c.edge.material.color.setHex(c.lift > 0.3 ? ORANGE : 0x5a5a60); });
+      c.g.scale.setScalar(1 + c.lift * 0.07); c.edge.material.color.setHex(c.lift > 0.3 ? ORANGE : 0x4a5168); });
     ring.rotation.y = rot;
     if (counter) counter.textContent = String(Math.round(rot / STEP) + 1).padStart(2, "0");
     cam.position.set(sx * 0.4, 0.25 + sy * 0.25, 0); cam.lookAt(sx * 0.8, 0.1 + sy * 0.4, -10);

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ansar Gabit — full-stack developer</title>
 <meta name="description" content="Ansar Gabit — self-taught full-stack developer from Kazakhstan. Go, Node.js, React, Postgres. Projects, stack and contacts.">
-<meta name="theme-color" content="#0b0b0c">
+<meta name="theme-color" content="#06070a">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ansar Gabit — full-stack developer">
 <meta property="og:description" content="Self-taught full-stack developer from Kazakhstan. Go, Node.js, React, Postgres.">
@@ -13,25 +13,25 @@
 <meta property="og:url" content="https://ansar-portfolio-seven.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://ansar-portfolio-seven.vercel.app/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0b0c'/%3E%3Crect x='12' y='20' width='40' height='24' rx='4' fill='%23ff4f12'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2306070a'/%3E%3Crect x='12' y='20' width='40' height='24' rx='4' fill='%233d66ff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,700..900&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0b0c;--panel:rgba(16,16,18,.92);--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.22);--text:#f2f2f2;--mute:#8d8d94;--or:#ff4f12;--e:cubic-bezier(.2,.7,.2,1)}
+:root{--bg:#06070a;--panel:rgba(10,12,18,.92);--line:rgba(170,190,255,.08);--line2:rgba(170,190,255,.2);--text:#ffffff;--mute:#8a91a3;--or:#3d66ff;--e:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg)}
 body{background:var(--bg);color:var(--text);font:400 15px/1.55 Geist,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;
   background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:80px 80px;background-position:-1px -1px}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(70% 60% at 50% 40%,transparent 0%,rgba(11,11,12,.85) 100%)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(70% 60% at 50% 40%,transparent 0%,rgba(6,7,10,.88) 100%)}
 main,nav,footer{position:relative;z-index:1}
-::selection{background:var(--or);color:#000}
+::selection{background:var(--or);color:#fff}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 button,input,textarea{font:inherit;color:inherit}
 .big{font-family:Archivo,sans-serif;font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:.84;letter-spacing:-.01em}
 .m{font:400 11px/1.5 "Geist Mono",monospace;letter-spacing:.04em;text-transform:uppercase}
-.mute{color:var(--mute)}.or{color:var(--or)}
+.mute{color:var(--mute)}.or{color:#6f8cff}
 .blink{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--or);margin-right:7px;box-shadow:0 0 10px var(--or);animation:bl 1.6s steps(2) infinite}
 @keyframes bl{50%{opacity:.2}}
 :focus-visible{outline:1px solid var(--or);outline-offset:3px}
@@ -54,20 +54,22 @@ button,input,textarea{font:inherit;color:inherit}
 
 /* ---------- nav ---------- */
 nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px 28px;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-nav.solid{background:rgba(11,11,12,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:var(--line)}
+nav.solid{background:rgba(6,7,10,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:var(--line)}
 nav .name{font:600 15px Geist;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
 nav .name i{width:18px;height:12px;border-radius:2px;background:var(--or)}
-nav .links{display:flex;gap:26px;align-items:center}
+nav .links{display:flex;gap:26px;align-items:center;font:500 14px Geist;color:#c9cdd8}
 nav .links a{transition:color .2s}nav .links a:hover{color:var(--or)}
-nav .links .hire{border:1px solid var(--line2);padding:7px 12px}nav .links .hire:hover{border-color:var(--or)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#06070a!important;padding:9px 16px;font:600 14px Geist;overflow:hidden;transition:background .25s,color .25s}
+.btn i{font-style:normal;transition:transform .3s var(--e)}
+.btn:hover{background:var(--or);color:#fff!important}.btn:hover i{transform:translateX(4px)}
 
 /* ---------- hero ---------- */
 #hero{position:relative;height:500vh}
 #hero .stage{position:sticky;top:0;height:100vh;overflow:hidden}
-#hero .name{position:absolute;left:28px;right:28px;top:50%;transform:translateY(-56%);white-space:nowrap;z-index:0;font-size:22vw;text-align:center;color:#1d1d20;-webkit-text-stroke:1px rgba(255,255,255,.14);transition:color .6s}
+#hero .name{position:absolute;left:28px;right:28px;top:50%;transform:translateY(-56%);white-space:nowrap;z-index:0;font-size:22vw;text-align:center;color:#141824;-webkit-text-stroke:1px rgba(170,190,255,.16);transition:color .6s}
 #hero .name.lit{color:var(--text);-webkit-text-stroke:0}
 #kb{position:absolute;left:50%;top:52%;width:min(84vw,112vh);aspect-ratio:3/2;transform:translate(-50%,-50%);z-index:1}
-#hero .glow{position:absolute;left:50%;top:60%;width:60vw;height:30vh;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,79,18,.16),transparent);z-index:0}
+#hero .glow{position:absolute;left:50%;top:60%;width:60vw;height:30vh;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(61,102,255,.22),transparent);z-index:0}
 #intro{position:absolute;inset:0;z-index:3;pointer-events:none}
 #intro .hud{position:absolute;pointer-events:auto}
 #intro .p1{left:28px;top:84px;width:270px}
@@ -96,14 +98,14 @@ nav .links .hire{border:1px solid var(--line2);padding:7px 12px}nav .links .hire
 #parts .head{position:absolute;right:28px;bottom:28px;text-align:right;opacity:0;transition:opacity .3s}
 #parts .head.on{opacity:1}
 #parts .head h3{font-size:clamp(44px,4.6vw,76px);margin-top:8px}
-#parts .head .it,#hero .it{color:var(--or);font-style:normal}
+#parts .head .it,#hero .it{color:#6f8cff;font-style:normal}
 
 /* ---------- about ---------- */
 #about{padding:20vh 0 12vh}
-.stmt{font-size:clamp(46px,6.4vw,108px);color:#2a2a2e;max-width:1250px}
+.stmt{font-size:clamp(46px,6.4vw,108px);color:#1e2330;max-width:1250px}
 .stmt .w{transition:color .4s var(--e)}
 .stmt .w.in{color:var(--text)}
-.stmt .w.in.hl{color:var(--or)}
+.stmt .w.in.hl{color:#6f8cff}
 .spec{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:70px}
 .spec .hud{min-height:120px}
 .spec .hud b{display:block;font:500 17px/1.3 Geist;margin-top:4px}
@@ -115,7 +117,7 @@ nav .links .hire{border:1px solid var(--line2);padding:7px 12px}nav .links .hire
 .tabs li button{width:100%;text-align:left;background:none;border:0;padding:10px 8px;font:500 15px "Geist Mono";cursor:pointer;color:var(--mute);display:flex;gap:10px;transition:color .2s,background .2s}
 .tabs li button::before{content:">";color:transparent}
 .tabs li button:hover{color:var(--text)}
-.tabs li button[aria-selected="true"]{color:var(--text);background:rgba(255,79,18,.1)}
+.tabs li button[aria-selected="true"]{color:var(--text);background:rgba(61,102,255,.14)}
 .tabs li button[aria-selected="true"]::before{color:var(--or)}
 .tcard{padding:6px;aspect-ratio:4/3}
 .tcard img{width:100%;height:100%;object-fit:cover;object-position:top left;transition:opacity .3s var(--e)}
@@ -129,7 +131,7 @@ nav .links .hire{border:1px solid var(--line2);padding:7px 12px}nav .links .hire
 .sched td{border-top:1px solid var(--line);padding:10px 0;vertical-align:top}
 .sched td:first-child{font:400 12px/1.9 "Geist Mono";color:var(--mute);width:84px}
 .sched a{font-weight:500}.sched a:hover{color:var(--or)}
-.sched .ai{font:500 10px "Geist Mono";color:var(--or);margin-left:8px;border:1px solid rgba(255,79,18,.5);padding:1px 5px}
+.sched .ai{font:500 10px "Geist Mono";color:var(--or);margin-left:8px;border:1px solid rgba(61,102,255,.6);padding:1px 5px}
 .tinfo.swap{animation:swap .4s var(--e)}
 @keyframes swap{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
@@ -137,7 +139,7 @@ nav .links .hire{border:1px solid var(--line2);padding:7px 12px}nav .links .hire
 #nums{padding:6vh 0 12vh}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .stat b{display:block;font-size:clamp(90px,10vw,170px);margin-top:20px}
-.stat b em{font-style:normal;color:var(--or)}
+.stat b em{font-style:normal;color:#6f8cff}
 
 /* ---------- projects: 3D ring on desktop (ring3d.js), a swipe row otherwise ---------- */
 #gallery{position:relative;padding:10vh 0}
@@ -160,7 +162,7 @@ nav .links .hire{border:1px solid var(--line2);padding:7px 12px}nav .links .hire
 /* ---------- contact ---------- */
 #contact{padding:16vh 0 0}
 #contact h2{font-size:clamp(90px,15vw,260px)}
-#contact h2 span{color:var(--or)}
+#contact h2 span{color:#6f8cff}
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:50px;align-items:start}
 .contact .alt a{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line);font:500 16px Geist;transition:color .2s}
 .contact .alt a span{color:var(--mute)}
@@ -171,8 +173,7 @@ nav .links .hire{border:1px solid var(--line2);padding:7px 12px}nav .links .hire
 #contact input,#contact textarea{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--line2);padding:11px 12px;outline:none;border-radius:0}
 #contact input:focus,#contact textarea:focus{border-color:var(--or)}
 #contact textarea{min-height:110px;resize:vertical}
-#contact button{background:var(--or);color:#000;border:0;padding:14px;font:600 14px "Geist Mono";text-transform:uppercase;letter-spacing:.06em;cursor:pointer;transition:filter .2s}
-#contact button:hover{filter:brightness(1.15)}
+#contact button{border:0;justify-content:center;padding:14px;font-size:15px;cursor:pointer}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:60px 28px 24px}
 
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--e),transform .7s var(--e)}
@@ -203,7 +204,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
 
 <nav id="nav" aria-label="Main">
   <a class="name" href="#hero" aria-label="Ansar Gabit, back to top"><i></i>ansar.go</a>
-  <div class="links m"><a href="#stack">Stack</a><a href="#gallery">Projects</a><a class="hire" href="#contact">Hire me →</a></div>
+  <div class="links"><a href="#stack">Stack</a><a href="#gallery">Projects</a><a class="hire btn" href="#contact">Hire me <i>→</i></a></div>
 </nav>
 
 <main id="main">
@@ -292,7 +293,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
         <div><label class="m" for="fName">Name</label><input id="fName" name="name" autocomplete="name" required></div>
         <div><label class="m" for="fMail">E-mail</label><input id="fMail" name="email" type="email" autocomplete="email" required></div>
         <div><label class="m" for="fMsg">Message</label><textarea id="fMsg" name="message" required></textarea></div>
-        <button type="submit">Send message →</button>
+        <button type="submit" class="btn">Send message <i>→</i></button>
       </form>
     </div>
   </div>
