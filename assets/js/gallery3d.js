@@ -80,7 +80,7 @@ function init() {
     raf = 0; if (!vis) return;
     gT = targetP();
     let moving = false;
-    const dg = gT - g; g += dg * 0.12; if (Math.abs(dg) < 0.0002) g = gT; else moving = true;
+    const dg = gT - g; g += dg * (window.__lenis ? 1 : 0.35); if (Math.abs(dg) < 0.0002) g = gT; else moving = true;
     sx += (mx - sx) * 0.08; sy += (my - sy) * 0.08; if (Math.abs(mx - sx) + Math.abs(my - sy) > 0.001) moving = true;
     pieces.forEach((p) => { const d = p.target - p.lift; if (Math.abs(d) > 0.001) { p.lift += d * 0.18; moving = true; } else p.lift = p.target;
       p.g.scale.setScalar(1 + p.lift * 0.06); p.glow.scale.setScalar(1 + p.lift * 0.08); });

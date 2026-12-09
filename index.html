@@ -398,7 +398,8 @@ function kick() { if (!raf) raf = requestAnimationFrame(tick); }
 function tick() {
   raf = 0;
   const target = heroP();
-  cur += (target - cur) * (Math.abs(target - cur) > 0.25 ? 1 : 0.14); // glide; jump straight there after a big skip
+  const k = window.__lenis ? 1 : 0.35; // Lenis already smooths the scroll on desktop: don't add a second, laggy layer
+  cur += (target - cur) * (Math.abs(target - cur) > 0.25 ? 1 : k);
   if (Math.abs(target - cur) < 0.0004) cur = target;
   if (cur !== lastShown) {
     lastShown = cur;
@@ -502,7 +503,7 @@ if (FINE) {
 
 /* ---------- smooth scrolling ---------- */
 const lz = document.createElement("script"); lz.src = "https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js";
-lz.onload = () => { if (MOBILE || !window.Lenis) return; const l = new Lenis({ lerp: 0.1 }); const r = (t) => { l.raf(t); requestAnimationFrame(r); }; requestAnimationFrame(r);
+lz.onload = () => { if (MOBILE || !window.Lenis) return; const l = window.__lenis = new Lenis({ lerp: 0.13, wheelMultiplier: 1.05 }); const r = (t) => { l.raf(t); requestAnimationFrame(r); }; requestAnimationFrame(r);
   $$('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); l.scrollTo(a.getAttribute("href")); })); };
 document.head.appendChild(lz);
 </script>
