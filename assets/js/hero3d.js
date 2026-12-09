@@ -5,7 +5,7 @@ import * as THREE from "three";
 const hero = document.getElementById("hero"), src = document.getElementById("me");
 const FINE = matchMedia("(pointer: fine)").matches, REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (hero && src && FINE && !REDUCE) {
-  const img = new Image(); img.src = "assets/me_cut.webp";
+  const img = new Image(); img.src = "assets/car_cut.webp";
   img.decode().then(() => { try { init(depthFrom(img)); } catch (e) { console.warn("3D hero off:", e); } }).catch(() => {});
 }
 
