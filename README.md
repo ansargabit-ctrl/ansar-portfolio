@@ -1,6 +1,6 @@
 # ansar.go — portfolio
 
-My portfolio: a dark, developer-style site built around a 3D mechanical keyboard you scrub with the scrollbar, plus a WebGL hall of projects you walk through.
+My portfolio, styled like an industrial-design spec sheet (paper, hairline grids, one orange accent), built around a 3D mechanical keyboard you scrub with the scrollbar, plus a WebGL hall of projects you walk through.
 
 **Live:** https://ansar-portfolio-seven.vercel.app
 

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ansar Gabit — full-stack developer</title>
 <meta name="description" content="Ansar Gabit — self-taught full-stack developer from Kazakhstan. Go, Node.js, React, Postgres. Projects, stack and contacts.">
-<meta name="theme-color" content="#0a0a0b">
+<meta name="theme-color" content="#efede8">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ansar Gabit — full-stack developer">
 <meta property="og:description" content="Self-taught full-stack developer from Kazakhstan. Go, Node.js, React, Postgres.">
@@ -13,231 +13,243 @@
 <meta property="og:url" content="https://ansar-portfolio-seven.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://ansar-portfolio-seven.vercel.app/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0b'/%3E%3Crect x='14' y='18' width='36' height='28' rx='6' fill='%23cfff4a'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Arial' font-weight='700' font-size='18' fill='%230a0a0b'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23efede8'/%3E%3Crect x='12' y='20' width='40' height='24' rx='4' fill='%23ff4f12'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0a0b;--bg2:#111113;--bg3:#18181b;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--text:#ededee;--dim:#8b8b94;--lime:#cfff4a;--ink:#0a0a0b;--e:cubic-bezier(.2,.7,.2,1);--e-io:cubic-bezier(.7,0,.2,1)}
+:root{--paper:#efede8;--paper2:#e7e4de;--ink:#121212;--mute:#6f6c66;--soft:rgba(18,18,18,.16);--or:#ff4f12;--e:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg);scrollbar-color:#2a2a2e var(--bg)}
-body{background:var(--bg);color:var(--text);font:400 16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html{background:var(--paper)}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.5 "Schibsted Grotesk",Helvetica,Arial,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--or);color:var(--paper)}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 button,input,textarea{font:inherit;color:inherit}
-h1,h2,h3,.disp{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;letter-spacing:-.035em;line-height:1}
-.lbl{font:400 12px/1.4 "JetBrains Mono",monospace;color:var(--dim);letter-spacing:.02em;text-transform:uppercase}
-.lbl b{color:var(--lime);font-weight:500}
-.hl{color:var(--lime)}
-:focus-visible{outline:2px solid var(--lime);outline-offset:4px;border-radius:4px}
+h1,h2,h3{font-weight:700;letter-spacing:-.045em;line-height:.92}
+.m{font:400 11.5px/1.45 "IBM Plex Mono",monospace;letter-spacing:.01em;text-transform:uppercase}
+.mute{color:var(--mute)}
+.it{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.02em}
+.dot{display:inline-block;width:8px;height:8px;background:var(--or);margin-right:8px;vertical-align:1px}
+.u{background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .35s var(--e)}
+.u:hover{background-size:0 1px;background-position:100% 100%}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
-.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:40px}
-.sec-head h2{font-size:clamp(36px,4.6vw,64px)}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;padding:0 24px}
+.sec{border-top:1px solid var(--ink);padding-top:14px}
+.sec-row{display:flex;justify-content:space-between;gap:20px}
 
 /* ---------- loader ---------- */
-#loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:opacity .6s var(--e),visibility .6s}
+#loader{position:fixed;inset:0;z-index:100;background:var(--paper);display:flex;flex-direction:column;justify-content:flex-end;padding:24px;transition:opacity .5s var(--e),visibility .5s}
 #loader.done{opacity:0;visibility:hidden}
-#loader .box{width:min(320px,70vw)}
 #loader .row{display:flex;justify-content:space-between;margin-bottom:10px}
-#loader .bar{height:2px;background:var(--line2);overflow:hidden}
-#loader .bar i{display:block;height:100%;width:100%;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .2s linear}
+#loader .n{font:700 clamp(80px,16vw,240px)/.8 "Schibsted Grotesk";letter-spacing:-.06em}
+#loader .bar{height:1px;background:var(--soft)}#loader .bar i{display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:left}
 
-/* ---------- nav ---------- */
-nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px 32px;transition:background .3s var(--e),border-color .3s;border-bottom:1px solid transparent}
-nav.solid{background:rgba(10,10,11,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
-nav .logo{font:600 17px "Inter Tight";letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
-nav .logo i{width:22px;height:18px;border-radius:5px;background:var(--lime);display:grid;place-items:center;font:700 11px "Inter Tight";color:var(--ink);font-style:normal}
-nav .links{display:flex;gap:6px;align-items:center;font-size:14px}
-nav .links a{padding:8px 14px;border-radius:99px;color:var(--dim);transition:color .2s,background .2s}
-nav .links a:hover{color:var(--text);background:var(--bg3)}
-nav .links a.cta{background:var(--lime);color:var(--ink);font-weight:600}
-nav .links a.cta:hover{background:#e0ff8a}
+/* ---------- header: one ruled line of facts ---------- */
+nav{position:fixed;inset:0 0 auto;z-index:50;padding-top:14px;padding-bottom:12px;align-items:baseline;transition:background .3s;border-bottom:1px solid transparent}
+nav.solid{background:var(--paper);border-color:var(--ink)}
+nav>*{grid-column:span 3}
+nav .name{font-weight:700;letter-spacing:-.02em;font-size:15px}
+nav .links{display:flex;gap:18px;justify-content:flex-end;font-size:14px;font-weight:500}
+nav .links a.hire{color:var(--or)}
 
-/* ---------- hero: pinned, the keyboard plays as you scroll ---------- */
+/* ---------- hero ---------- */
 #hero{position:relative;height:500vh}
-#hero .stage{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(60% 50% at 50% 62%,#16161a 0%,var(--bg) 70%)}
-#hero .intro{position:absolute;left:0;right:0;top:15vh;text-align:center;z-index:2;will-change:opacity,transform;padding:0 20px}
-#hero h1{font-size:clamp(52px,7.4vw,124px);font-weight:600}
-#hero h1 span{color:var(--dim)}
-#hero .sub{margin:18px auto 0;max-width:560px;color:var(--dim);font-size:clamp(15px,1.2vw,18px)}
-#hero .badges{display:flex;justify-content:center;gap:8px;margin-top:22px;flex-wrap:wrap}
-#hero .badges span{font:400 12px "JetBrains Mono";padding:6px 12px;border:1px solid var(--line2);border-radius:99px;color:var(--text)}
-#hero .badges span:first-child{border-color:rgba(207,255,74,.5);color:var(--lime)}
-#kb{position:absolute;left:50%;top:58%;width:min(94vw,138vh);aspect-ratio:3/2;transform:translate(-50%,-50%);z-index:1}
-#hero .cap{position:absolute;z-index:3;max-width:360px;opacity:0;transform:translateY(14px);transition:opacity .5s var(--e),transform .5s var(--e)}
+#hero .stage{position:sticky;top:0;height:100vh;overflow:hidden}
+#hero .meta{position:absolute;left:0;right:0;top:64px;padding-top:14px;z-index:3;transition:opacity .4s}
+#hero .meta>div:nth-child(1){grid-column:1/4}#hero .meta>div:nth-child(2){grid-column:4/7}#hero .meta>div:nth-child(3){grid-column:10/13;text-align:right}
+#hero .meta p{font-size:15px;line-height:1.4;max-width:300px;margin-top:6px}
+#hero .name{position:absolute;left:24px;right:24px;bottom:2vh;z-index:2;white-space:nowrap;font-weight:700;letter-spacing:-.06em;line-height:.78;font-size:15vw}
+#hero .name .it{letter-spacing:-.04em;font-size:.92em}
+#kb{position:absolute;left:50%;top:44%;width:min(86vw,112vh);aspect-ratio:3/2;transform:translate(-50%,-50%);z-index:1}
+#hero .shadow{position:absolute;left:50%;top:62%;width:min(52vw,68vh);height:5vh;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(18,18,18,.22),transparent);z-index:0;filter:blur(6px)}
+.fig{position:absolute;right:24px;z-index:3;text-align:right;transition:opacity .4s}
+#fig1{bottom:calc(var(--nh,11vw) + 3vh)}
+#hero .cap{position:absolute;z-index:3;width:min(340px,80vw);opacity:0;transform:translateY(10px);transition:opacity .45s var(--e),transform .45s var(--e)}
 #hero .cap.on{opacity:1;transform:none}
-#hero .cap h3{font-size:clamp(24px,2.3vw,38px);margin:10px 0 8px}
-#hero .cap p{color:var(--dim);font-size:15px}
-.c2{left:5vw;top:16vh}.c3{display:none}.c4{right:5vw;top:16vh;text-align:right}.c5{left:0;right:0;top:15vh;text-align:center;margin:0 auto}
+#hero .cap h3{font-size:clamp(26px,2.5vw,40px);margin:10px 0 8px}
+#hero .cap p{color:var(--mute);font-size:15px}
+.c2,.c4,.c5{left:24px;top:22vh}.c3{display:none}
 #parts{position:absolute;inset:0;z-index:2;pointer-events:none}
 #parts svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#parts line{stroke:rgba(207,255,74,.7);stroke-width:1}
-#parts circle{fill:var(--lime)}
-#parts .pt{position:absolute;opacity:0;transition:opacity .35s var(--e);transform:translateY(-50%);text-align:right;width:190px}
+#parts line{stroke:var(--ink);stroke-width:1}
+#parts circle{fill:var(--paper);stroke:var(--ink);stroke-width:1}
+#parts .pt{position:absolute;opacity:0;transition:opacity .3s var(--e);transform:translateY(-50%);width:190px;text-align:right}
 #parts .pt.on{opacity:1}
-#parts .pt b{display:block;font:600 clamp(15px,1.25vw,19px) "Inter Tight";letter-spacing:-.01em;white-space:nowrap}
-#parts .pt small{font:400 10.5px "JetBrains Mono";color:var(--dim);text-transform:uppercase;letter-spacing:.04em}
-#parts .head{position:absolute;left:3vw;top:15vh;opacity:0;transition:opacity .35s}
+#parts .pt small{display:block;font:400 10.5px "IBM Plex Mono";text-transform:uppercase;color:var(--mute)}
+#parts .pt b{font-weight:700;letter-spacing:-.02em;font-size:clamp(15px,1.3vw,19px);white-space:nowrap}
+#parts .head{position:absolute;right:24px;bottom:calc(var(--nh,11vw) + 3vh);text-align:right;opacity:0;transition:opacity .3s}
 #parts .head.on{opacity:1}
-#parts .head h3{font-size:clamp(24px,2.3vw,38px);margin-top:10px}
-.scrollhint{position:absolute;left:50%;bottom:4vh;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;transition:opacity .4s}
-.scrollhint i{width:1px;height:36px;background:linear-gradient(var(--lime),transparent);animation:drop 1.8s var(--e) infinite}
-@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+#parts .head h3{font-size:clamp(26px,2.5vw,40px);margin-top:10px}
 
 /* ---------- about ---------- */
-#about{padding:20vh 0 16vh}
-.stmt{font:500 clamp(30px,4vw,62px)/1.12 "Inter Tight";letter-spacing:-.03em;max-width:1100px;color:#5a5a62}
-.stmt .w{display:inline;transition:color .5s var(--e)}
-.stmt .w.in{color:var(--text)}
-.stmt .w.in.hl{color:var(--lime)}
-.about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:70px;border-radius:14px;overflow:hidden}
-.about-grid div{background:var(--bg);padding:26px}
-.about-grid h3{font-size:20px;letter-spacing:-.02em;margin:12px 0 8px}
-.about-grid p{color:var(--dim);font-size:14.5px}
-.about-grid a{color:var(--lime);font-weight:500;font-size:14.5px;display:inline-block;margin-top:10px}
+#about{padding:18vh 0 14vh}
+#about .lab{grid-column:1/4}
+#about .body{grid-column:4/13}
+.stmt{font-weight:500;font-size:clamp(30px,3.9vw,60px);line-height:1.04;letter-spacing:-.035em;color:#b9b5ad}
+.stmt .w{transition:color .4s var(--e)}
+.stmt .w.in{color:var(--ink)}
+.stmt .hl{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.02em}
+.spec{margin-top:70px;border-top:1px solid var(--ink);display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
+.spec div{display:grid;grid-template-columns:120px 1fr;gap:12px;border-bottom:1px solid var(--soft);padding:12px 0;font-size:15px}
+.spec div .m{padding-top:3px}
 
-/* ---------- stack tabs ---------- */
-#stack{padding:10vh 0}
-.tabs{display:grid;grid-template-columns:220px minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
-.tabs ul{list-style:none;display:grid;gap:4px}
-.tabs li button{width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:11px 14px;font:500 15px "Inter Tight";cursor:pointer;color:var(--dim);display:flex;justify-content:space-between;transition:background .2s,color .2s,border-color .2s}
-.tabs li button::after{content:"→";opacity:0;transition:opacity .2s,transform .2s;transform:translateX(-4px)}
-.tabs li button:hover{color:var(--text);background:var(--bg2)}
-.tabs li button[aria-selected="true"]{color:var(--text);background:var(--bg2);border-color:var(--line2)}
-.tabs li button[aria-selected="true"]::after{opacity:1;transform:none;color:var(--lime)}
-.tcard{border:1px solid var(--line2);border-radius:14px;aspect-ratio:4/3;overflow:hidden;background:var(--bg2)}
-.tcard img{width:100%;height:100%;object-fit:cover;object-position:top;transition:opacity .35s var(--e),transform .6s var(--e)}
-.tcard img.out{opacity:0;transform:scale(1.03)}
-.tinfo h2{font-size:clamp(34px,3.4vw,52px)}
-.tinfo>p{color:var(--dim);font-size:15px;margin:14px 0 16px;max-width:520px}
-.tinfo ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:26px}
-.tinfo ul li{font:400 12px "JetBrains Mono";padding:5px 10px;border:1px solid var(--line2);border-radius:99px}
-.sched{width:100%;border-collapse:collapse;font-size:14px}
-.sched caption{text-align:left;font:400 11px "JetBrains Mono";color:var(--dim);text-transform:uppercase;margin-bottom:6px}
-.sched td{border-top:1px solid var(--line);padding:11px 4px;vertical-align:top}
-.sched td:first-child{color:var(--dim);width:82px;font:400 12.5px/1.9 "JetBrains Mono"}
-.sched a{color:var(--text);font-weight:500}.sched a:hover{color:var(--lime)}
-.sched .ai{font:500 10px "JetBrains Mono";color:var(--lime);border:1px solid rgba(207,255,74,.45);padding:1px 6px;border-radius:99px;margin-left:8px;vertical-align:1px}
-.tinfo.swap{animation:swap .5s var(--e)}
-@keyframes swap{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* ---------- stack ---------- */
+#stack{padding:8vh 0}
+#stack .sec{grid-column:1/13;margin-bottom:34px}
+.tabs{grid-column:1/13;display:grid;grid-template-columns:3fr 4fr 5fr;column-gap:20px;align-items:start}
+.tabs ul{list-style:none;border-top:1px solid var(--ink);counter-reset:t}
+.tabs li button{counter-increment:t;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--soft);padding:12px 8px;font-weight:600;font-size:17px;letter-spacing:-.02em;cursor:pointer;display:flex;gap:14px;transition:background .2s,color .2s}
+.tabs li button::before{content:"0" counter(t);font:400 11px/2.1 "IBM Plex Mono";color:var(--mute)}
+.tabs li button:hover{background:var(--paper2)}
+.tabs li button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.tabs li button[aria-selected="true"]::before{color:var(--or)}
+.tcard{border:1px solid var(--ink);aspect-ratio:4/5;overflow:hidden;background:var(--paper2)}
+.tcard img{width:100%;height:100%;object-fit:cover;object-position:top left;transition:opacity .3s var(--e)}
+.tcard img.out{opacity:0}
+.tinfo h2{font-size:clamp(48px,5.4vw,92px)}
+.tinfo>p{font-size:17px;line-height:1.45;margin:18px 0 14px;max-width:520px}
+.tinfo ul{list-style:none;display:flex;flex-wrap:wrap;margin-bottom:30px}
+.tinfo ul li{font:400 11.5px "IBM Plex Mono";text-transform:uppercase;color:var(--mute)}
+.tinfo ul li+li::before{content:"/";margin:0 8px;color:var(--soft)}
+.sched{width:100%;border-collapse:collapse;font-size:15px}
+.sched caption{text-align:left;font:400 11.5px "IBM Plex Mono";text-transform:uppercase;padding-bottom:8px;border-bottom:1px solid var(--ink)}
+.sched td{border-bottom:1px solid var(--soft);padding:11px 0;vertical-align:top}
+.sched td:first-child{font:400 12px/1.9 "IBM Plex Mono";color:var(--mute);width:86px}
+.sched a{font-weight:500}.sched a:hover{color:var(--or)}
+.sched .ai{font:500 10px "IBM Plex Mono";color:var(--or);margin-left:8px;vertical-align:1px}
+.sched .ai::before{content:"[";color:var(--mute)}.sched .ai::after{content:" built]";color:var(--mute)}
+.tinfo.swap{animation:swap .4s var(--e)}
+@keyframes swap{from{opacity:0}to{opacity:1}}
 
 /* ---------- numbers ---------- */
-#nums{padding:8vh 0 12vh}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
-.stat{padding:28px 24px 8px 0;border-right:1px solid var(--line)}
-.stat+.stat{padding-left:24px}.stat:last-child{border-right:0}
-.stat b{display:block;font:600 clamp(44px,5vw,80px)/1 "Inter Tight";letter-spacing:-.04em}
-.stat b em{font-style:normal;color:var(--lime)}
-.stat small{display:block;margin-top:10px}
+#nums{padding:6vh 0 12vh}
+.stats{grid-column:1/13;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.stat{padding:16px 16px 22px;border-left:1px solid var(--ink)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{display:block;font-weight:700;font-size:clamp(60px,7.4vw,124px);letter-spacing:-.06em;line-height:.85;margin-top:40px}
 
-/* ---------- gallery: WebGL hall on desktop (gallery3d.js), a swipe row otherwise ---------- */
-#gallery{position:relative;padding:10vh 0 8vh}
+/* ---------- projects: WebGL hall on desktop (gallery3d.js), a list of cards otherwise ---------- */
+#gallery{position:relative;padding:8vh 0}
 #gallery .stage{position:relative}
-#gallery .title{position:relative;z-index:2;pointer-events:none}
-.room{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 32px 22px;scrollbar-color:#2a2a2e transparent}
-.art{position:relative;flex:0 0 clamp(260px,26vw,380px);scroll-snap-align:center;display:block;border:1px solid var(--line2);border-radius:14px;background:var(--bg2);overflow:hidden;transition:border-color .25s,transform .25s var(--e)}
-.art img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top}
-.art span{display:block;padding:14px 16px 16px;font:600 18px "Inter Tight";letter-spacing:-.01em}
-.art span small{display:block;margin-top:4px;font:400 11px "JetBrains Mono";color:var(--dim)}
-.art:hover{border-color:rgba(207,255,74,.6);transform:translateY(-3px)}
+#gallery .title{position:relative;z-index:2;pointer-events:none;margin-bottom:28px}
+#gallery .title .sec{grid-column:1/13}
+#gallery .title h2{grid-column:1/13;font-size:clamp(64px,10vw,170px);margin-top:20px}
+.room{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 24px 22px}
+.art{flex:0 0 clamp(260px,26vw,380px);scroll-snap-align:start;display:block;border-top:1px solid var(--ink)}
+.art img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;margin-top:10px;border:1px solid var(--soft)}
+.art span{display:flex;justify-content:space-between;gap:10px;padding:10px 0;font-weight:600;letter-spacing:-.02em;font-size:18px}
+.art span small{font:400 11px/2 "IBM Plex Mono";color:var(--mute);text-align:right}
+.art:hover span{color:var(--or)}
 #gallery .gl-hint{display:none}
 .gl-gallery #gallery{height:460vh;padding:0}
 .gl-gallery #gallery .stage{position:sticky;top:0;height:100vh;overflow:hidden}
-.gl-gallery #gallery .title{position:absolute;left:0;right:0;top:12vh;text-align:center;border:0}
-.gl-gallery #gallery .title .lbl{display:none}
+.gl-gallery #gallery .title{position:absolute;left:0;right:0;top:64px}
 .gl-gallery #gallery .room{display:none}
-.gl-gallery #gallery .gl-hint{display:block;text-align:center;position:absolute;left:0;right:0;bottom:4vh;z-index:2}
+.gl-gallery #gallery .gl-hint{display:flex;justify-content:space-between;position:absolute;left:24px;right:24px;bottom:18px;z-index:2}
 #gal3d{position:absolute;inset:0;width:100%;height:100%;display:block}
 
 /* ---------- contact ---------- */
-#contact{padding:16vh 0 10vh}
-.contact{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:start}
-#contact h2{font-size:clamp(44px,6vw,96px)}
-#contact .side p{color:var(--dim);margin:22px 0 28px;max-width:420px}
-#contact .alt{display:grid;gap:0;border-top:1px solid var(--line)}
-#contact .alt a{display:flex;justify-content:space-between;padding:14px 2px;border-bottom:1px solid var(--line);font:500 15px "Inter Tight";transition:color .2s,padding .25s var(--e)}
-#contact .alt a span{color:var(--dim);font:400 12px "JetBrains Mono"}
-#contact .alt a:hover{color:var(--lime);padding-left:8px}
-#contact form{background:var(--bg2);border:1px solid var(--line2);border-radius:16px;padding:26px;display:grid;gap:14px}
-#contact label{display:block;margin-bottom:6px}
-#contact input,#contact textarea{width:100%;background:var(--bg);border:1px solid var(--line2);border-radius:10px;padding:12px 14px;outline:none;transition:border-color .2s}
-#contact input:focus,#contact textarea:focus{border-color:var(--lime)}
-#contact textarea{min-height:130px;resize:vertical}
-#contact button{background:var(--lime);color:var(--ink);border:0;border-radius:10px;padding:14px;font:600 15px "Inter Tight";cursor:pointer;transition:background .2s,transform .2s var(--e)}
-#contact button:hover{background:#e0ff8a;transform:translateY(-1px)}
-footer{border-top:1px solid var(--line);padding:26px 32px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#contact{padding:14vh 0 0}
+#contact .sec{grid-column:1/13}
+#contact h2{grid-column:1/13;font-size:clamp(64px,11.5vw,200px);margin:28px 0 46px}
+#contact .mail{grid-column:1/7;font-weight:600;font-size:clamp(22px,2.6vw,40px);letter-spacing:-.03em;align-self:start}
+#contact .mail .alt{margin-top:34px;display:grid;border-top:1px solid var(--ink)}
+#contact .mail .alt a{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--soft);font-size:16px;font-weight:500;letter-spacing:-.01em}
+#contact .mail .alt a:hover{color:var(--or)}
+#contact form{grid-column:8/13;display:grid;gap:22px}
+#contact label{display:block;color:var(--mute)}
+#contact input,#contact textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--ink);padding:8px 0;font-size:18px;outline:none;border-radius:0}
+#contact input:focus,#contact textarea:focus{border-color:var(--or)}
+#contact textarea{min-height:96px;resize:vertical}
+#contact button{justify-self:start;background:var(--ink);color:var(--paper);border:0;padding:14px 22px;font-weight:600;font-size:15px;cursor:pointer;transition:background .2s}
+#contact button:hover{background:var(--or)}
+footer{margin-top:14vh;border-top:1px solid var(--ink);padding-top:12px;padding-bottom:16px}
+footer>*{grid-column:span 4}footer>*:last-child{text-align:right}
 
-.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--e),transform .8s var(--e)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--e),transform .7s var(--e)}
 .rv.in{opacity:1;transform:none}
 
 @media (min-width:901px) and (max-height:820px){
-  #hero .intro{top:13vh}#hero h1{font-size:min(7.4vw,12.5vh)}#hero .sub{margin-top:12px}#hero .badges{margin-top:14px}
-  #kb{top:62%;width:min(94vw,128vh)}
-  .scrollhint{display:none}
+  #kb{width:min(80vw,104vh);top:45%}#hero .meta p{display:none}
 }
 @media (max-width:900px){
-  .wrap{padding:0 16px}
-  nav{padding:14px 16px}nav .links a:not(.cta){display:none}
-  #hero{height:420vh}#hero .intro{top:14vh}#hero h1{font-size:13vw}
-  #kb{width:118vw;top:60%}
-  .c3{display:block}.c2,.c3,.c4{left:16px;right:16px;top:auto;bottom:8vh;text-align:left;max-width:none}.c5{top:auto;bottom:8vh}
+  .g{padding:0 16px;column-gap:12px}
+  nav>*{grid-column:span 6}nav .role,nav .clock{display:none}nav .links a:not(.hire){display:none}
+  #hero{height:420vh}
+  #hero .meta>div:nth-child(1){grid-column:1/13}#hero .meta>div:nth-child(2),#hero .meta>div:nth-child(3){display:none}
+  #hero .name{left:16px;right:16px}
+  #kb{width:118vw;top:47%}#hero .shadow{width:70vw}
+  .fig{display:none}
+  .c2,.c3,.c4,.c5{left:16px;top:auto;bottom:calc(var(--nh,11vw) + 4vh)}.c3{display:block}
   #parts{display:none}
-  .about-grid{grid-template-columns:1fr}
-  .tabs{grid-template-columns:1fr;gap:22px}.tabs ul{display:flex;overflow-x:auto;gap:6px}.tabs li button{white-space:nowrap;border-color:var(--line2)}.tabs li button::after{display:none}
-  .tcard{aspect-ratio:16/10}
-  .stats{grid-template-columns:1fr 1fr}.stat{border-right:0;padding-left:0!important;border-bottom:1px solid var(--line);padding-bottom:20px}
-  .art{flex-basis:78vw}.room{padding:0 16px 22px}
-  .contact{grid-template-columns:1fr;gap:30px}
-  footer{padding:22px 16px}
-  .scrollhint{display:none}
+  #about .lab,#about .body{grid-column:1/13}#about .lab{margin-bottom:24px}
+  .spec{grid-template-columns:1fr}
+  .tabs{grid-template-columns:1fr;row-gap:22px}.tcard{aspect-ratio:16/10}
+  .stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0;padding-left:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--ink)}
+  .art{flex-basis:80vw}.room{padding:0 16px 22px}
+  #contact .mail,#contact form{grid-column:1/13}#contact form{margin-top:40px}
+  footer>*{grid-column:1/13}footer>*:last-child{text-align:left}
 }
 </style>
 </head>
 <body>
-<div id="loader" role="status" aria-label="Loading"><div class="box"><div class="row lbl"><span>ansar.go</span><span id="pct">0%</span></div><div class="bar"><i id="bar"></i></div></div></div>
+<div id="loader" role="status" aria-label="Loading"><div class="row m"><span>Ansar Gabit — portfolio</span><span>Taraz, KZ</span></div><div class="n" id="pct">000</div><div class="bar"><i id="bar"></i></div></div>
 
-<nav id="nav" aria-label="Main">
-  <a class="logo" href="#hero" aria-label="Ansar Gabit, back to top"><i>A</i>ansar.go</a>
-  <div class="links"><a href="#stack">Stack</a><a href="#gallery">Projects</a><a href="#contact">Contact</a><a class="cta" href="#contact">Hire me</a></div>
+<nav id="nav" class="g" aria-label="Main">
+  <a class="name" href="#hero" aria-label="Ansar Gabit, back to top">Ansar Gabit</a>
+  <span class="role m mute">Full-stack developer</span>
+  <span class="clock m mute">Taraz, KZ — <span id="clock">--:--</span></span>
+  <div class="links"><a class="u" href="#stack">Stack</a><a class="u" href="#gallery">Projects</a><a class="hire u" href="#contact">Hire me</a></div>
 </nav>
 
 <main id="main">
 <!-- HERO: the keyboard plays as you scroll -->
 <section id="hero" aria-label="Introduction">
   <div class="stage">
-    <div class="intro" id="intro">
-      <h1>Ansar Gabit<span>.</span></h1>
-      <p class="sub">Self-taught full-stack developer from Kazakhstan. I build APIs in Go and Node.js, interfaces in React, and ship them.</p>
-      <div class="badges"><span>● open to work</span><span>Go</span><span>Node.js · Express</span><span>React</span><span>Postgres</span></div>
+    <div class="meta g" id="intro">
+      <div><div class="m mute">(01) Index</div><p>Self-taught full-stack developer. APIs in Go and Node.js, interfaces in React.</p></div>
+      <div><div class="m mute">(02) Status</div><p><span class="dot"></span>Open to junior &amp; intern roles</p></div>
+      <div><div class="m mute">(03) Since</div><p>02.2026 — now</p></div>
     </div>
+    <div class="shadow" aria-hidden="true"></div>
     <canvas id="kb" role="img" aria-label="A 3D mechanical keyboard. As you scroll, the ANSAR.GO keys lift, the keyboard separates into its layers, each labelled with part of my stack, then it reassembles and types."></canvas>
     <div id="parts" aria-hidden="true"></div>
-    <div class="cap c2" data-a=".14" data-b=".38"><div class="lbl"><b>01</b> — start</div><h3>Every project starts<br>with a keystroke.</h3><p>Then a lot more of them.</p></div>
-    <div class="cap c3" data-a=".44" data-b=".74"><div class="lbl"><b>02</b> — take it apart</div><h3>Every layer is a skill.</h3><p>React · Node.js / Express · Go · Postgres · Docker</p></div>
-    <div class="cap c4" data-a=".76" data-b=".86"><div class="lbl"><b>03</b> — assemble</div><h3>Layer by layer,<br>front to back.</h3><p>I like knowing how every part fits.</p></div>
-    <div class="cap c5" data-a=".88" data-b="1.01"><div class="lbl"><b>04</b> — ship</div><h3>Now let's build yours.</h3></div>
-    <div class="scrollhint lbl" id="hint">scroll<i></i></div>
+    <div class="fig m mute" id="fig1">Fig. 1 — ANSAR.GO 65% keyboard<br>Scroll to take it apart ↓</div>
+    <div class="cap c2" data-a=".14" data-b=".38"><div class="m mute">Step 01 — start</div><h3>Every project starts with a <span class="it">keystroke.</span></h3><p>Then a few thousand more.</p></div>
+    <div class="cap c3" data-a=".44" data-b=".74"><div class="m mute">Step 02 — exploded view</div><h3>Every layer is a <span class="it">skill.</span></h3><p>React · Node.js / Express · Go · Postgres · Docker</p></div>
+    <div class="cap c4" data-a=".76" data-b=".86"><div class="m mute">Step 03 — assemble</div><h3>Layer by layer, <span class="it">front to back.</span></h3><p>I like knowing how every part fits.</p></div>
+    <div class="cap c5" data-a=".88" data-b="1.01"><div class="m mute">Step 04 — ship</div><h3>Now let's build <span class="it">yours.</span></h3></div>
+    <h1 class="name" id="bigname">Ansar Gabit<span class="it">.</span></h1>
+    <div class="scrollhint" id="hint" hidden></div>
   </div>
 </section>
 
 <!-- ABOUT -->
 <section id="about" aria-label="About me">
-  <div class="wrap">
-    <div class="lbl" style="margin-bottom:26px">About</div>
-    <p class="stmt" id="stmt">I'm Ansar, a self-taught developer from <span class="hl">Kazakhstan.</span> I write <span class="hl">Go</span> and <span class="hl">Node.js</span> on the back, <span class="hl">React</span> on the front, and ship real products from an empty folder.</p>
-    <div class="about-grid">
-      <div class="rv"><div class="lbl">2026 → now</div><h3>Ten months of code</h3><p>I started 2026 with one HTML page. Now I write Go services and compete at WorldSkills in web technologies.</p></div>
-      <div class="rv"><div class="lbl">honest labels</div><h3>Hand-coded &amp; AI-built</h3><p>Some projects I code line by line to learn; some I build with AI to ship fast. Every project below says which.</p></div>
-      <div class="rv"><div class="lbl">open source</div><h3>Everything on GitHub</h3><p>Small services, full-stack apps, hackathon MVPs.</p><a href="https://github.com/ansargabit-ctrl" target="_blank" rel="noopener">github.com/ansargabit-ctrl →</a></div>
+  <div class="g">
+    <div class="lab sec m">(A) About</div>
+    <div class="body sec">
+      <p class="stmt" id="stmt">I'm Ansar, a self-taught developer from <span class="hl">Kazakhstan.</span> I write Go and Node.js on the back, React on the front, and ship <span class="hl">real products</span> from an empty folder.</p>
+      <div class="spec">
+        <div class="rv"><span class="m mute">Name</span><span>Ansar Gabit</span></div>
+        <div class="rv"><span class="m mute">Based</span><span>Taraz, Kazakhstan (UTC+5)</span></div>
+        <div class="rv"><span class="m mute">Backend</span><span>Go, Node.js · Express</span></div>
+        <div class="rv"><span class="m mute">Frontend</span><span>React, TypeScript</span></div>
+        <div class="rv"><span class="m mute">Data</span><span>Postgres, pgx</span></div>
+        <div class="rv"><span class="m mute">Ship</span><span>Docker, Vercel, GitHub Actions</span></div>
+        <div class="rv"><span class="m mute">Next</span><span>WorldSkills 2026, web technologies</span></div>
+        <div class="rv"><span class="m mute">Honesty</span><span>Hand-coded and AI-built projects are labelled</span></div>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- STACK TABS -->
 <section id="stack" aria-label="My stack">
-  <div class="wrap">
-    <div class="sec-head"><h2>Stack</h2><span class="lbl">what I build with</span></div>
+  <div class="g">
+    <div class="sec sec-row m"><span>(B) Stack</span><span class="mute">What I build with</span></div>
     <div class="tabs">
       <ul role="tablist" aria-label="Stack" id="tablist"></ul>
       <div class="tcard"><img id="tImg" alt="" decoding="async"></div>
@@ -248,45 +260,43 @@ footer{border-top:1px solid var(--line);padding:26px 32px;display:flex;justify-c
 
 <!-- NUMBERS -->
 <section id="nums" aria-label="By the numbers">
-  <div class="wrap">
+  <div class="g">
     <div class="stats">
-      <div class="stat rv"><b><em id="nContrib">339</em></b><small class="lbl">contributions this year</small></div>
-      <div class="stat rv"><b id="nRepos">89</b><small class="lbl">public repos</small></div>
-      <div class="stat rv"><b>10</b><small class="lbl">months of code</small></div>
-      <div class="stat rv"><b>2026</b><small class="lbl">WorldSkills, web tech</small></div>
+      <div class="stat rv"><span class="m mute">Contributions, 2026</span><b id="nContrib">339</b></div>
+      <div class="stat rv"><span class="m mute">Public repos</span><b id="nRepos">89</b></div>
+      <div class="stat rv"><span class="m mute">Months of code</span><b>10</b></div>
+      <div class="stat rv"><span class="m mute"><span class="dot"></span>WorldSkills</span><b>2026</b></div>
     </div>
   </div>
 </section>
 
-<!-- GALLERY: walk a 3D hall of works -->
+<!-- PROJECTS: walk a 3D hall -->
 <section id="gallery" aria-label="Projects">
   <div class="stage">
-    <div class="wrap title"><div class="sec-head" style="border:0;margin-bottom:24px"><h2>Projects</h2><span class="lbl">swipe →</span></div></div>
+    <div class="title g"><div class="sec sec-row m"><span>(C) Projects</span><span class="mute">12 works · hand-coded + AI-built</span></div><h2>Selected <span class="it">work</span></h2></div>
     <div class="room" id="room"></div>
-    <div class="gl-hint lbl">scroll to walk the hall · click a project to open it</div>
+    <div class="gl-hint m"><span>Scroll to walk the hall</span><span>Click a project to open it</span></div>
   </div>
 </section>
 
 <!-- CONTACT -->
 <section id="contact" aria-label="Contact">
-  <div class="wrap contact">
-    <div class="side">
-      <div class="lbl" style="margin-bottom:20px">Contact</div>
-      <h2>Let's build<br><span class="hl">something.</span></h2>
-      <p>Open to junior and intern roles, freelance and hackathon teams. I answer fast on Telegram.</p>
-      <div class="alt"><a href="https://t.me/sumrakcode" target="_blank" rel="noopener">Telegram <span>@sumrakcode ↗</span></a><a href="mailto:ansargabit99@gmail.com">E-mail <span>ansargabit99@gmail.com</span></a><a href="https://github.com/ansargabit-ctrl" target="_blank" rel="noopener">GitHub <span>ansargabit-ctrl ↗</span></a><a href="assets/Ansar_Gabit_CV.pdf" download>CV <span>pdf ↓</span></a></div>
+  <div class="g">
+    <div class="sec sec-row m"><span>(D) Contact</span><span class="mute">Replies within a day</span></div>
+    <h2>Let's work <span class="it">together.</span></h2>
+    <div class="mail"><a class="u" href="mailto:ansargabit99@gmail.com">ansargabit99@gmail.com</a>
+      <div class="alt"><a href="https://t.me/sumrakcode" target="_blank" rel="noopener">Telegram <span class="m mute">@sumrakcode ↗</span></a><a href="https://github.com/ansargabit-ctrl" target="_blank" rel="noopener">GitHub <span class="m mute">ansargabit-ctrl ↗</span></a><a href="https://instagram.com/sumrakdev" target="_blank" rel="noopener">Instagram <span class="m mute">@sumrakdev ↗</span></a><a href="assets/Ansar_Gabit_CV.pdf" download>CV <span class="m mute">PDF ↓</span></a></div>
     </div>
     <form id="form">
-      <div><label class="lbl" for="fName">Name</label><input id="fName" name="name" autocomplete="name" required></div>
-      <div><label class="lbl" for="fMail">E-mail</label><input id="fMail" name="email" type="email" autocomplete="email" required></div>
-      <div><label class="lbl" for="fMsg">Message</label><textarea id="fMsg" name="message" required></textarea></div>
+      <div><label class="m" for="fName">Your name</label><input id="fName" name="name" autocomplete="name" required></div>
+      <div><label class="m" for="fMail">E-mail</label><input id="fMail" name="email" type="email" autocomplete="email" required></div>
+      <div><label class="m" for="fMsg">Message</label><textarea id="fMsg" name="message" required></textarea></div>
       <button type="submit">Send message →</button>
     </form>
   </div>
+  <footer class="g m"><span>© 2026 Ansar Gabit</span><span class="mute">Keyboard modelled &amp; rendered in Blender</span><a class="u" href="#hero">Back to top ↑</a></footer>
 </section>
 </main>
-<footer class="lbl"><span>© 2026 Ansar Gabit · Taraz, KZ</span><span>built by hand, rendered in Blender</span></footer>
-
 <script>
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -318,7 +328,7 @@ async function loadOne(i) {
 }
 (async () => {
   let idx = 0;
-  const worker = async () => { while (idx < N) { await loadOne(idx++); const p = Math.round((loaded / N) * 100); $("#pct").textContent = p + "%"; $("#bar").style.transform = `scaleX(${p / 100})`; } };
+  const worker = async () => { while (idx < N) { await loadOne(idx++); const p = Math.round((loaded / N) * 100); $("#pct").textContent = String(p).padStart(3, "0"); $("#bar").style.transform = `scaleX(${p / 100})`; } };
   await Promise.all(Array.from({ length: 6 }, worker)); // in order, six at a time
   finishLoader();
 })();
@@ -328,14 +338,14 @@ setTimeout(finishLoader, 9000); // slow connections still get the page; missing 
 const PARTS = [["Keycaps", "React"], ["Switches", "Node.js · Express"], ["Plate", "Go"], ["Circuit board", "Postgres"], ["Case", "Docker · Vercel"]];
 let PTS = null; fetch("assets/kb/parts.json").then((r) => r.json()).then((d) => { PTS = d; lastShown = -1; kick(); }).catch(() => {});
 const partsEl = $("#parts");
-partsEl.innerHTML = '<div class="head"><div class="lbl"><b>02</b> — take it apart</div><h3>Every layer<br>is a skill.</h3></div><svg aria-hidden="true">' + PARTS.map(() => '<line opacity="0"/><circle r="3.5" opacity="0"/>').join("") + "</svg>" +
-  PARTS.map(([n, t]) => `<div class="pt"><b>${t}</b><small>${n}</small></div>`).join("");
+partsEl.innerHTML = '<div class="head"><div class="m mute">Fig. 2 — exploded view</div><h3>Every layer is a <span class="it">skill.</span></h3></div><svg aria-hidden="true">' + PARTS.map(() => '<line opacity="0"/><circle r="3.5" opacity="0"/>').join("") + "</svg>" +
+  PARTS.map(([n, t], i) => `<div class="pt"><small>${String(i + 1).padStart(2, "0")} — ${n}</small><b>${t}</b></div>`).join("");
 const pLines = $$("line", partsEl), pDots = $$("circle", partsEl), pLabels = $$(".pt", partsEl), pHead = $(".head", partsEl);
 function placeParts(fi) {
   if (!PTS || MOBILE) return;
   const r = kb.getBoundingClientRect(), pr = $("#hero .stage").getBoundingClientRect(), vis = fi >= 58 && fi <= 89;
   pHead.classList.toggle("on", vis);
-  const lx = Math.max(24, innerWidth * 0.03) + 190; // labels sit in a column on the left, lines run to each layer
+  const lx = 24 + 190; // labels sit in a column on the left, lines run to each layer
   let prev = -1e9;
   PTS[fi].forEach(([fx, fy], k) => {
     const x = r.left - pr.left + r.width * fx, y = r.top - pr.top + r.height * fy;
@@ -348,7 +358,7 @@ function placeParts(fi) {
 }
 
 /* ---------- scroll-driven work (one listener, one rAF) ---------- */
-const hero = $("#hero"), caps = $$("#hero .cap"), nav = $("#nav"), hint = $("#hint"), intro = $("#intro");
+const fig1 = $("#fig1"), hero = $("#hero"), caps = $$("#hero .cap"), nav = $("#nav"), hint = $("#hint"), intro = $("#intro");
 let raf = 0, cur = 0, lastShown = -1;
 function heroP() { const r = hero.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); }
 function kick() { if (!raf) raf = requestAnimationFrame(tick); }
@@ -362,7 +372,7 @@ function tick() {
     const f = cur * (N - 1);
     drawFrame(f); placeParts(Math.round(f));
     const o = 1 - clamp((cur - 0.06) / 0.08);
-    intro.style.opacity = o.toFixed(3); intro.style.transform = `translate3d(0,${((1 - o) * -40).toFixed(1)}px,0)`;
+    intro.style.opacity = o.toFixed(3); fig1.style.opacity = o.toFixed(3); intro.style.transform = `translate3d(0,${((1 - o) * -40).toFixed(1)}px,0)`;
     caps.forEach((c) => c.classList.toggle("on", cur >= +c.dataset.a && cur < +c.dataset.b));
     hint.style.opacity = cur > 0.02 ? 0 : 1;
   }
@@ -446,6 +456,14 @@ $("#form").addEventListener("submit", (e) => {
   location.href = `mailto:ansargabit99@gmail.com?subject=${encodeURIComponent("Portfolio: hi from " + f.name.value)}&body=${encodeURIComponent(body)}`;
   f.querySelector("button").textContent = "Opening your mail app…";
 });
+/* ---------- big name fits the full width; Taraz clock ---------- */
+const bigname = $("#bigname"), stage = $("#hero .stage");
+function fitName() { bigname.style.fontSize = "15vw"; const rg = document.createRange(); rg.selectNodeContents(bigname); const k = (innerWidth - (MOBILE ? 32 : 48)) / rg.getBoundingClientRect().width;
+  bigname.style.fontSize = (15 * k).toFixed(3) + "vw"; stage.style.setProperty("--nh", bigname.offsetHeight + "px"); }
+fitName(); document.fonts.ready.then(fitName); addEventListener("resize", fitName);
+const clock = () => { $("#clock").textContent = new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Almaty", hour: "2-digit", minute: "2-digit" }); };
+clock(); setInterval(clock, 20000);
+
 /* ---------- smooth scrolling (desktop) ---------- */
 const lz = document.createElement("script"); lz.src = "https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js";
 lz.onload = () => { if (MOBILE || !window.Lenis) return; const l = window.__lenis = new Lenis({ lerp: 0.13, wheelMultiplier: 1.05 }); const r = (t) => { l.raf(t); requestAnimationFrame(r); }; requestAnimationFrame(r);
