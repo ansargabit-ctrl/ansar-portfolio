@@ -36,7 +36,7 @@ function init() {
       if (ia > pa) { t.repeat.set(pa / ia, 1); t.offset.set((1 - pa / ia) / 2, 0); } else { t.repeat.set(1, ia / pa); t.offset.set(0, 1 - ia / pa); }
       pic.material = new THREE.MeshBasicMaterial({ map: t }); idle(() => renderer.initTexture(t)); kick(); });
     const n = String(i + 1).padStart(2, "0");
-    const label = new THREE.Mesh(new THREE.PlaneGeometry(PW, 0.5), new THREE.MeshBasicMaterial({ transparent: true, map: textTex([[w[0], '600 46px "Geist"', "#f2f2f2", 40], [n + " / " + w[1], '400 22px "Geist Mono", monospace', "#8a91a3", 92]], 1024, 150) }));
+    const label = new THREE.Mesh(new THREE.PlaneGeometry(PW, 0.5), new THREE.MeshBasicMaterial({ transparent: true, map: textTex([[w[0], '600 46px "Geist"', "#f2f2f2", 40], [w[1].charAt(0) + w[1].slice(1).toLowerCase().replace(/go|react|express|python|telegram|ai/g, (m) => ({ go: "Go", react: "React", express: "Express", python: "Python", telegram: "Telegram", ai: "AI" })[m]), '400 26px "Geist"', "#8a91a3", 94]], 1024, 150) }));
     label.position.set(0, -PH / 2 - 0.36, 0); g.add(label);
     pic.userData.i = i; hits.push(pic); cards.push({ g, edge, lift: 0, target: 0 });
   });

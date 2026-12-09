@@ -197,10 +197,53 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
   .contact{grid-template-columns:1fr}
   footer{padding:40px 16px 20px}
 }
+
+/* ---------- no boxes, no code-style headers ---------- */
+#loader{display:grid;place-items:center}
+.lname{position:relative;font-size:min(19vw,30vh);color:transparent;-webkit-text-stroke:1px rgba(170,190,255,.25);white-space:nowrap}
+.lname span{position:absolute;inset:0;color:#fff;-webkit-text-stroke:0;clip-path:inset(0 100% 0 0);transition:clip-path .25s linear}
+#intro p{position:absolute;font-size:15px;line-height:1.45;color:#c9cdd8;max-width:260px}
+#intro .t1{left:28px;top:90px;font-weight:500;color:#fff;font-size:17px}
+#intro .t2{right:28px;top:90px;text-align:right}
+#intro .t3{left:28px;bottom:32px}
+#intro .t4{right:28px;bottom:32px;color:#fff;font-weight:500}
+#hero .cap h3{margin-top:0}
+#parts .pt{background:none;border:0;padding:0 10px 0 0;text-align:right}
+#parts .pt small{font:400 12px Geist;text-transform:none;letter-spacing:0}
+#parts .pt b{font-size:16px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-top:80px;border-top:1px solid var(--line2);padding-top:22px}
+.facts p{color:#c9cdd8;font-size:16px}.facts b{display:block;color:#fff;font-weight:600;margin-bottom:6px}
+.sec-h{font-size:clamp(70px,10vw,170px);margin-bottom:40px}
+.tabs ul{padding:0;border-top:1px solid var(--line2)}
+.tabs li button{font:500 18px Geist;padding:14px 0;border-bottom:1px solid var(--line);background:none!important}
+.tabs li button::before{display:none}
+.tabs li button[aria-selected="true"]{color:#fff;box-shadow:inset 3px 0 0 var(--or);padding-left:14px}
+.tcard{padding:0}
+.tinfo ul li{border:0;padding:0;font:400 14px Geist;text-transform:none;color:var(--mute)}
+.tinfo ul li+li::before{content:"·";margin-right:6px}
+.sched caption{font:500 13px Geist;text-transform:none;color:#fff}
+.sched td:first-child{font:400 13px/1.7 Geist}
+.sched .ai{border:0;padding:0;font:500 12px Geist;color:#6f8cff}
+.sched .ai::before{content:"· "}.sched .ai::after{content:" built"}
+.stats{gap:40px;border-top:1px solid var(--line2);padding-top:10px}
+.stat b{margin-top:0}.stat span{display:block;color:var(--mute);font-size:15px;margin-top:8px}
+.gl-gallery #gallery .gl-hint{font-size:14px}
+#ringNo{color:#fff}
+#gallery .title h2{font-size:clamp(70px,10vw,170px)}
+.contact .alt a{font-size:17px}.contact .alt a span{font:400 14px Geist}
+#contact label{font-size:14px;color:var(--mute)}
+#contact input,#contact textarea{background:transparent;border:0;border-bottom:1px solid var(--line2);padding:10px 0;font-size:18px}
+#contact form{gap:24px}#contact button{justify-self:start;padding:13px 22px}
+footer{font-size:13px}
+@media (max-width:900px){
+  #intro .t1{left:16px;top:72px}#intro .t2{display:none}#intro .t3{left:16px;right:16px;bottom:20px;max-width:none}#intro .t4{display:none}
+  .facts{grid-template-columns:1fr 1fr;gap:24px}.stats{gap:24px}
+  .tabs li button{padding:10px 14px}
+}
 </style>
 </head>
 <body>
-<div id="loader" role="status" aria-label="Loading"><div class="hud"><div class="hd m"><span>Booting ansar.go</span><span class="mute">v8</span></div><div class="n big" id="pct">000</div><div class="bar"><i id="bar"></i></div></div></div>
+<div id="loader" role="status" aria-label="Loading"><div class="lname big" aria-hidden="true">Ansar Gabit<span id="lfill">Ansar Gabit</span></div><span id="pct" hidden></span><i id="bar" hidden></i></div>
 
 <nav id="nav" aria-label="Main">
   <a class="name" href="#hero" aria-label="Ansar Gabit, back to top"><i></i>ansar.go</a>
@@ -208,7 +251,6 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
 </nav>
 
 <main id="main">
-<!-- HERO: the keyboard plays as you scroll -->
 <section id="hero" aria-label="Introduction">
   <div class="stage">
     <h1 class="name big" id="bigname">Ansar Gabit</h1>
@@ -216,88 +258,79 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
     <canvas id="kb" role="img" aria-label="A 3D mechanical keyboard. As you scroll, the ANSAR.GO keys lift, the keyboard separates into its layers, each labelled with part of my stack, then it reassembles and types."></canvas>
     <div id="parts" aria-hidden="true"></div>
     <div id="intro">
-      <div class="hud p1"><div class="hd m"><span>// profile</span><span class="mute">01</span></div>
-        <dl class="kv m"><dt class="mute">Name</dt><dd>Ansar Gabit</dd><dt class="mute">Role</dt><dd>Full-stack dev</dd><dt class="mute">Status</dt><dd><span class="blink"></span>Open to work</dd></dl></div>
-      <div class="hud p2"><div class="hd m"><span>// location</span><span class="mute">02</span></div>
-        <dl class="kv m"><dt class="mute">City</dt><dd>Taraz, KZ</dd><dt class="mute">Coord</dt><dd>42.90N 71.37E</dd><dt class="mute">Local</dt><dd id="clock">--:--</dd></dl></div>
-      <div class="hud p3"><div class="hd m"><span>// about</span><span class="mute">03</span></div><p>Self-taught. I build APIs in Go and Node.js and interfaces in React, then ship them.</p></div>
-      <div class="hud p4"><div class="hd m"><span>// stack load</span><span class="mute">04</span></div>
-        <div class="bars m"><div><span>Go</span><i><b style="width:90%"></b></i><span class="mute">90</span></div><div><span>Node/Express</span><i><b style="width:78%"></b></i><span class="mute">78</span></div><div><span>React</span><i><b style="width:80%"></b></i><span class="mute">80</span></div><div><span>Postgres</span><i><b style="width:70%"></b></i><span class="mute">70</span></div></div></div>
-      <span class="reticle" style="left:18%;top:30%"></span><span class="reticle" style="right:18%;top:30%"></span><span class="reticle" style="left:18%;bottom:24%"></span><span class="reticle" style="right:18%;bottom:24%"></span>
+      <p class="t1">Full-stack developer.<br>Go, Node.js, React.</p>
+      <p class="t2">Taraz, Kazakhstan<br><span id="clock">--:--</span> local time</p>
+      <p class="t3">Self-taught. I build APIs and the interfaces on top of them, then ship them.</p>
+      <p class="t4"><span class="blink"></span>Open to work</p>
     </div>
-    <div class="cap c2" data-a=".14" data-b=".38"><div class="m or">[ 01 / start ]</div><h3 class="big">Every project starts with a <span class="it">keystroke.</span></h3><p>Then a few thousand more.</p></div>
-    <div class="cap c3" data-a=".44" data-b=".74"><div class="m or">[ 02 / exploded view ]</div><h3 class="big">Every layer is a <span class="it">skill.</span></h3><p>React · Node.js / Express · Go · Postgres · Docker</p></div>
-    <div class="cap c4" data-a=".76" data-b=".86"><div class="m or">[ 03 / assemble ]</div><h3 class="big">Layer by layer, <span class="it">front to back.</span></h3><p>I like knowing how every part fits.</p></div>
-    <div class="cap c5" data-a=".88" data-b="1.01"><div class="m or">[ 04 / ship ]</div><h3 class="big">Now let's build <span class="it">yours.</span></h3></div>
+    <div class="cap c2" data-a=".14" data-b=".38"><h3 class="big">Every project starts with a <span class="it">keystroke.</span></h3><p>Then a few thousand more.</p></div>
+    <div class="cap c3" data-a=".44" data-b=".74"><h3 class="big">Every layer is a <span class="it">skill.</span></h3><p>React, Node.js and Express, Go, Postgres, Docker.</p></div>
+    <div class="cap c4" data-a=".76" data-b=".86"><h3 class="big">Layer by layer, <span class="it">front to back.</span></h3><p>I like knowing how every part fits.</p></div>
+    <div class="cap c5" data-a=".88" data-b="1.01"><h3 class="big">Now let's build <span class="it">yours.</span></h3></div>
     <div id="hint" hidden></div><div id="fig1" hidden></div>
   </div>
 </section>
 
-<!-- ABOUT -->
 <section id="about" aria-label="About me">
   <div class="wrap">
-    <div class="m or" style="margin-bottom:24px">[ A / about ]</div>
     <p class="stmt big" id="stmt">I'm Ansar, a self-taught developer from <span class="hl">Kazakhstan.</span> I write Go and Node.js on the back, React on the front, and ship <span class="hl">real products.</span></p>
-    <div class="spec">
-      <div class="hud rv"><div class="hd m"><span>Backend</span><span class="mute">01</span></div><b>Go · Node.js · Express</b></div>
-      <div class="hud rv"><div class="hd m"><span>Frontend</span><span class="mute">02</span></div><b>React · TypeScript</b></div>
-      <div class="hud rv"><div class="hd m"><span>Data / ship</span><span class="mute">03</span></div><b>Postgres · Docker · Vercel · CI</b></div>
-      <div class="hud rv"><div class="hd m"><span>Honest labels</span><span class="mute">04</span></div><b>Hand-coded and AI-built projects are marked</b></div>
+    <div class="facts">
+      <p class="rv"><b>Backend</b>Go, Node.js, Express</p>
+      <p class="rv"><b>Frontend</b>React, TypeScript</p>
+      <p class="rv"><b>Data &amp; shipping</b>Postgres, Docker, Vercel, GitHub Actions</p>
+      <p class="rv"><b>Honest labels</b>Every project says if I hand-coded it or built it with AI.</p>
     </div>
   </div>
 </section>
 
-<!-- STACK TABS -->
 <section id="stack" aria-label="My stack">
   <div class="wrap">
-    <div class="sec-t"><h2 class="big">Stack</h2><span class="m or">[ B / what I build with ]</span></div>
+    <h2 class="big sec-h">Stack</h2>
     <div class="tabs">
-      <ul class="hud" role="tablist" aria-label="Stack" id="tablist"></ul>
-      <div class="hud tcard"><img id="tImg" alt="" decoding="async"></div>
+      <ul role="tablist" aria-label="Stack" id="tablist"></ul>
+      <div class="tcard"><img id="tImg" alt="" decoding="async"></div>
       <div class="tinfo" id="tInfo" role="tabpanel" aria-live="polite"></div>
     </div>
   </div>
 </section>
 
-<!-- NUMBERS -->
 <section id="nums" aria-label="By the numbers">
   <div class="wrap">
     <div class="stats">
-      <div class="hud stat rv"><div class="hd m"><span>Contributions</span><span class="mute">2026</span></div><b class="big"><em id="nContrib">339</em></b></div>
-      <div class="hud stat rv"><div class="hd m"><span>Public repos</span><span class="mute">github</span></div><b class="big" id="nRepos">89</b></div>
-      <div class="hud stat rv"><div class="hd m"><span>Months of code</span><span class="mute">since 02.26</span></div><b class="big">10</b></div>
-      <div class="hud stat rv"><div class="hd m"><span>WorldSkills</span><span class="mute">web tech</span></div><b class="big">2026</b></div>
+      <div class="stat rv"><b class="big"><em id="nContrib">339</em></b><span>contributions this year</span></div>
+      <div class="stat rv"><b class="big" id="nRepos">89</b><span>public repos on GitHub</span></div>
+      <div class="stat rv"><b class="big">10</b><span>months since my first line of code</span></div>
+      <div class="stat rv"><b class="big">2026</b><span>WorldSkills, web technologies</span></div>
     </div>
   </div>
 </section>
 
-<!-- PROJECTS: a 3D ring -->
 <section id="gallery" aria-label="Projects">
   <div class="stage">
-    <div class="title wrap"><div class="sec-t" style="margin-bottom:26px"><h2 class="big">Step into<br>the <span class="or">work</span></h2><span class="m or">[ C / 12 projects ]</span></div></div>
+    <div class="title wrap"><h2 class="big">Step into<br>the <span class="or">work</span></h2></div>
     <div class="room" id="room"></div>
-    <div class="gl-hint m"><span class="mute">Scroll to turn the ring · click a card to open it</span><span><span id="ringNo" class="big or">01</span><span class="mute"> / 12</span></span></div>
+    <div class="gl-hint"><span class="mute">Keep scrolling to turn the ring. Click a project to open it.</span><span><span id="ringNo" class="big">01</span><span class="mute"> / 12</span></span></div>
   </div>
 </section>
 
-<!-- CONTACT -->
 <section id="contact" aria-label="Contact">
   <div class="wrap">
-    <div class="m or">[ D / contact ]</div>
     <h2 class="big">Let's <span>build.</span></h2>
     <div class="contact">
-      <div class="hud"><div class="hd m"><span>// channels</span><span class="mute">replies within a day</span></div>
+      <div>
         <a class="mailbig" href="mailto:ansargabit99@gmail.com">ansargabit99@gmail.com</a>
-        <div class="alt"><a href="https://t.me/sumrakcode" target="_blank" rel="noopener">Telegram <span class="m">@sumrakcode ↗</span></a><a href="https://github.com/ansargabit-ctrl" target="_blank" rel="noopener">GitHub <span class="m">ansargabit-ctrl ↗</span></a><a href="https://instagram.com/sumrakdev" target="_blank" rel="noopener">Instagram <span class="m">@sumrakdev ↗</span></a><a href="assets/Ansar_Gabit_CV.pdf" download>CV <span class="m">PDF ↓</span></a></div></div>
-      <form id="form" class="hud"><div class="hd m"><span>// new message</span><span class="mute">mailto</span></div>
-        <div><label class="m" for="fName">Name</label><input id="fName" name="name" autocomplete="name" required></div>
-        <div><label class="m" for="fMail">E-mail</label><input id="fMail" name="email" type="email" autocomplete="email" required></div>
-        <div><label class="m" for="fMsg">Message</label><textarea id="fMsg" name="message" required></textarea></div>
+        <p class="mute" style="margin-bottom:22px">I reply within a day, fastest on Telegram.</p>
+        <div class="alt"><a href="https://t.me/sumrakcode" target="_blank" rel="noopener">Telegram <span>@sumrakcode ↗</span></a><a href="https://github.com/ansargabit-ctrl" target="_blank" rel="noopener">GitHub <span>ansargabit-ctrl ↗</span></a><a href="https://instagram.com/sumrakdev" target="_blank" rel="noopener">Instagram <span>@sumrakdev ↗</span></a><a href="assets/Ansar_Gabit_CV.pdf" download>CV <span>PDF ↓</span></a></div>
+      </div>
+      <form id="form">
+        <div><label for="fName">Your name</label><input id="fName" name="name" autocomplete="name" required></div>
+        <div><label for="fMail">E-mail</label><input id="fMail" name="email" type="email" autocomplete="email" required></div>
+        <div><label for="fMsg">What are we building?</label><textarea id="fMsg" name="message" required></textarea></div>
         <button type="submit" class="btn">Send message <i>→</i></button>
       </form>
     </div>
   </div>
-  <footer class="m mute"><span>© 2026 Ansar Gabit · Taraz, KZ</span><span>Keyboard modelled &amp; rendered in Blender</span><a href="#hero">Back to top ↑</a></footer>
+  <footer class="mute"><span>© 2026 Ansar Gabit</span><span>The keyboard was modelled and rendered in Blender.</span><a href="#hero">Back to top ↑</a></footer>
 </section>
 </main>
 <script>
@@ -331,7 +364,7 @@ async function loadOne(i) {
 }
 (async () => {
   let idx = 0;
-  const worker = async () => { while (idx < N) { await loadOne(idx++); const p = Math.round((loaded / N) * 100); $("#pct").textContent = String(p).padStart(3, "0"); $("#bar").style.transform = `scaleX(${p / 100})`; } };
+  const worker = async () => { while (idx < N) { await loadOne(idx++); const p = Math.round((loaded / N) * 100); $("#pct").textContent = String(p).padStart(3, "0"); $("#bar").style.transform = `scaleX(${p / 100})`; $("#lfill").style.clipPath = `inset(0 ${100 - p}% 0 0)`; } };
   await Promise.all(Array.from({ length: 6 }, worker)); // in order, six at a time
   finishLoader();
 })();
@@ -341,8 +374,8 @@ setTimeout(finishLoader, 9000); // slow connections still get the page; missing 
 const PARTS = [["Keycaps", "React"], ["Switches", "Node.js · Express"], ["Plate", "Go"], ["Circuit board", "Postgres"], ["Case", "Docker · Vercel"]];
 let PTS = null; fetch("assets/kb/parts.json").then((r) => r.json()).then((d) => { PTS = d; lastShown = -1; kick(); }).catch(() => {});
 const partsEl = $("#parts");
-partsEl.innerHTML = '<div class="head"><div class="m or">[ 02 / exploded view ]</div><h3 class="big">Every layer is a <span class="it">skill.</span></h3></div><svg aria-hidden="true">' + PARTS.map(() => '<line opacity="0"/><circle r="3.5" opacity="0"/>').join("") + "</svg>" +
-  PARTS.map(([n, t], i) => `<div class="pt"><small>${String(i + 1).padStart(2, "0")} — ${n}</small><b>${t}</b></div>`).join("");
+partsEl.innerHTML = '<div class="head"><h3 class="big">Every layer is a <span class="it">skill.</span></h3></div><svg aria-hidden="true">' + PARTS.map(() => '<line opacity="0"/><circle r="3.5" opacity="0"/>').join("") + "</svg>" +
+  PARTS.map(([n, t], i) => `<div class="pt"><small>${n}</small><b>${t}</b></div>`).join("");
 const pLines = $$("line", partsEl), pDots = $$("circle", partsEl), pLabels = $$(".pt", partsEl), pHead = $(".head", partsEl);
 function placeParts(fi) {
   if (!PTS || MOBILE) return;
