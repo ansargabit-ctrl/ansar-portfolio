@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ansar Gabit — full-stack developer</title>
 <meta name="description" content="Ansar Gabit — self-taught full-stack developer from Kazakhstan. Go, Node.js, React, Postgres. Projects, stack and contacts.">
-<meta name="theme-color" content="#efede8">
+<meta name="theme-color" content="#0b0b0c">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ansar Gabit — full-stack developer">
 <meta property="og:description" content="Self-taught full-stack developer from Kazakhstan. Go, Node.js, React, Postgres.">
@@ -13,246 +13,246 @@
 <meta property="og:url" content="https://ansar-portfolio-seven.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://ansar-portfolio-seven.vercel.app/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23efede8'/%3E%3Crect x='12' y='20' width='40' height='24' rx='4' fill='%23ff4f12'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0b0c'/%3E%3Crect x='12' y='20' width='40' height='24' rx='4' fill='%23ff4f12'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,700..900&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#efede8;--paper2:#e7e4de;--ink:#121212;--mute:#6f6c66;--soft:rgba(18,18,18,.16);--or:#ff4f12;--e:cubic-bezier(.2,.7,.2,1)}
+:root{--bg:#0b0b0c;--panel:rgba(16,16,18,.92);--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.22);--text:#f2f2f2;--mute:#8d8d94;--or:#ff4f12;--e:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--paper)}
-body{background:var(--paper);color:var(--ink);font:400 16px/1.5 "Schibsted Grotesk",Helvetica,Arial,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-::selection{background:var(--or);color:var(--paper)}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--text);font:400 15px/1.55 Geist,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:80px 80px;background-position:-1px -1px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(70% 60% at 50% 40%,transparent 0%,rgba(11,11,12,.85) 100%)}
+main,nav,footer{position:relative;z-index:1}
+::selection{background:var(--or);color:#000}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 button,input,textarea{font:inherit;color:inherit}
-h1,h2,h3{font-weight:700;letter-spacing:-.045em;line-height:.92}
-.m{font:400 11.5px/1.45 "IBM Plex Mono",monospace;letter-spacing:.01em;text-transform:uppercase}
-.mute{color:var(--mute)}
-.it{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.02em}
-.dot{display:inline-block;width:8px;height:8px;background:var(--or);margin-right:8px;vertical-align:1px}
-.u{background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .35s var(--e)}
-.u:hover{background-size:0 1px;background-position:100% 100%}
-:focus-visible{outline:2px solid var(--or);outline-offset:3px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;padding:0 24px}
-.sec{border-top:1px solid var(--ink);padding-top:14px}
-.sec-row{display:flex;justify-content:space-between;gap:20px}
+.big{font-family:Archivo,sans-serif;font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:.84;letter-spacing:-.01em}
+.m{font:400 11px/1.5 "Geist Mono",monospace;letter-spacing:.04em;text-transform:uppercase}
+.mute{color:var(--mute)}.or{color:var(--or)}
+.blink{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--or);margin-right:7px;box-shadow:0 0 10px var(--or);animation:bl 1.6s steps(2) infinite}
+@keyframes bl{50%{opacity:.2}}
+:focus-visible{outline:1px solid var(--or);outline-offset:3px}
+/* HUD panel: thin border, corner ticks */
+.hud{position:relative;background:var(--panel);border:1px solid var(--line2);padding:12px 14px}
+.hud::before,.hud::after{content:"";position:absolute;width:8px;height:8px;border:1px solid var(--or)}
+.hud::before{left:-1px;top:-1px;border-right:0;border-bottom:0}.hud::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
+.hud .hd{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:9px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 14px}.kv dd{text-align:right}
+.wrap{max-width:1320px;margin:0 auto;padding:0 28px}
+.sec-t{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:34px}
+.sec-t h2{font-size:clamp(70px,10vw,170px)}
 
 /* ---------- loader ---------- */
-#loader{position:fixed;inset:0;z-index:100;background:var(--paper);display:flex;flex-direction:column;justify-content:flex-end;padding:24px;transition:opacity .5s var(--e),visibility .5s}
+#loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:opacity .5s var(--e),visibility .5s}
 #loader.done{opacity:0;visibility:hidden}
-#loader .row{display:flex;justify-content:space-between;margin-bottom:10px}
-#loader .n{font:700 clamp(80px,16vw,240px)/.8 "Schibsted Grotesk";letter-spacing:-.06em}
-#loader .bar{height:1px;background:var(--soft)}#loader .bar i{display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:left}
+#loader .hud{width:min(340px,80vw)}
+#loader .n{font-size:84px;margin:6px 0 10px}
+#loader .bar{height:2px;background:var(--line)}#loader .bar i{display:block;height:100%;background:var(--or);transform:scaleX(0);transform-origin:left}
 
-/* ---------- header: one ruled line of facts ---------- */
-nav{position:fixed;inset:0 0 auto;z-index:50;padding-top:14px;padding-bottom:12px;align-items:baseline;transition:background .3s;border-bottom:1px solid transparent}
-nav.solid{background:var(--paper);border-color:var(--ink)}
-nav>*{grid-column:span 3}
-nav .name{font-weight:700;letter-spacing:-.02em;font-size:15px}
-nav .links{display:flex;gap:18px;justify-content:flex-end;font-size:14px;font-weight:500}
-nav .links a.hire{color:var(--or)}
+/* ---------- nav ---------- */
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px 28px;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.solid{background:rgba(11,11,12,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:var(--line)}
+nav .name{font:600 15px Geist;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+nav .name i{width:18px;height:12px;border-radius:2px;background:var(--or)}
+nav .links{display:flex;gap:26px;align-items:center}
+nav .links a{transition:color .2s}nav .links a:hover{color:var(--or)}
+nav .links .hire{border:1px solid var(--line2);padding:7px 12px}nav .links .hire:hover{border-color:var(--or)}
 
 /* ---------- hero ---------- */
 #hero{position:relative;height:500vh}
 #hero .stage{position:sticky;top:0;height:100vh;overflow:hidden}
-#hero .meta{position:absolute;left:0;right:0;top:64px;padding-top:14px;z-index:3;transition:opacity .4s}
-#hero .meta>div:nth-child(1){grid-column:1/4}#hero .meta>div:nth-child(2){grid-column:4/7}#hero .meta>div:nth-child(3){grid-column:10/13;text-align:right}
-#hero .meta p{font-size:15px;line-height:1.4;max-width:300px;margin-top:6px}
-#hero .name{position:absolute;left:24px;right:24px;bottom:2vh;z-index:2;white-space:nowrap;font-weight:700;letter-spacing:-.06em;line-height:.78;font-size:15vw}
-#hero .name .it{letter-spacing:-.04em;font-size:.92em}
-#kb{position:absolute;left:50%;top:44%;width:min(86vw,112vh);aspect-ratio:3/2;transform:translate(-50%,-50%);z-index:1}
-#hero .shadow{position:absolute;left:50%;top:62%;width:min(52vw,68vh);height:5vh;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(18,18,18,.22),transparent);z-index:0;filter:blur(6px)}
-.fig{position:absolute;right:24px;z-index:3;text-align:right;transition:opacity .4s}
-#fig1{bottom:calc(var(--nh,11vw) + 3vh)}
-#hero .cap{position:absolute;z-index:3;width:min(340px,80vw);opacity:0;transform:translateY(10px);transition:opacity .45s var(--e),transform .45s var(--e)}
+#hero .name{position:absolute;left:28px;right:28px;top:50%;transform:translateY(-56%);white-space:nowrap;z-index:0;font-size:22vw;text-align:center;color:#1d1d20;-webkit-text-stroke:1px rgba(255,255,255,.14);transition:color .6s}
+#hero .name.lit{color:var(--text);-webkit-text-stroke:0}
+#kb{position:absolute;left:50%;top:52%;width:min(84vw,112vh);aspect-ratio:3/2;transform:translate(-50%,-50%);z-index:1}
+#hero .glow{position:absolute;left:50%;top:60%;width:60vw;height:30vh;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,79,18,.16),transparent);z-index:0}
+#intro{position:absolute;inset:0;z-index:3;pointer-events:none}
+#intro .hud{position:absolute;pointer-events:auto}
+#intro .p1{left:28px;top:84px;width:270px}
+#intro .p2{right:28px;top:84px;width:230px}
+#intro .p3{left:28px;bottom:28px;width:300px}
+#intro .p4{right:28px;bottom:28px;width:230px}
+#intro .p3 p{font-size:14px;color:#cfcfd4}
+.bars{display:grid;gap:5px}.bars div{display:grid;grid-template-columns:86px 1fr 30px;gap:8px;align-items:center}
+.bars i{display:block;height:3px;background:var(--line)}.bars i b{display:block;height:100%;background:var(--or)}
+.reticle{position:absolute;width:22px;height:22px;z-index:2;opacity:.6}
+.reticle::before,.reticle::after{content:"";position:absolute;background:var(--text)}
+.reticle::before{left:10px;top:0;width:1px;height:22px}.reticle::after{top:10px;left:0;height:1px;width:22px}
+#hero .cap{position:absolute;z-index:3;width:min(380px,84vw);opacity:0;transform:translateY(10px);transition:opacity .45s var(--e),transform .45s var(--e)}
 #hero .cap.on{opacity:1;transform:none}
-#hero .cap h3{font-size:clamp(26px,2.5vw,40px);margin:10px 0 8px}
-#hero .cap p{color:var(--mute);font-size:15px}
-.c2,.c4,.c5{left:24px;top:22vh}.c3{display:none}
+#hero .cap h3{font-size:clamp(44px,4.6vw,76px);margin:8px 0}
+#hero .cap p{color:var(--mute)}
+.c2,.c4,.c5{left:28px;top:96px}.c3{display:none}
 #parts{position:absolute;inset:0;z-index:2;pointer-events:none}
 #parts svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#parts line{stroke:var(--ink);stroke-width:1}
-#parts circle{fill:var(--paper);stroke:var(--ink);stroke-width:1}
-#parts .pt{position:absolute;opacity:0;transition:opacity .3s var(--e);transform:translateY(-50%);width:190px;text-align:right}
+#parts line{stroke:var(--or);stroke-width:1;stroke-dasharray:3 3}
+#parts circle{fill:var(--bg);stroke:var(--or);stroke-width:1.5}
+#parts .pt{position:absolute;opacity:0;transition:opacity .3s var(--e);transform:translateY(-50%);width:190px;background:var(--panel);border:1px solid var(--line2);border-left:2px solid var(--or);padding:6px 10px}
 #parts .pt.on{opacity:1}
-#parts .pt small{display:block;font:400 10.5px "IBM Plex Mono";text-transform:uppercase;color:var(--mute)}
-#parts .pt b{font-weight:700;letter-spacing:-.02em;font-size:clamp(15px,1.3vw,19px);white-space:nowrap}
-#parts .head{position:absolute;right:24px;bottom:calc(var(--nh,11vw) + 3vh);text-align:right;opacity:0;transition:opacity .3s}
+#parts .pt small{display:block;font:400 10px "Geist Mono";text-transform:uppercase;color:var(--mute);letter-spacing:.04em}
+#parts .pt b{font:600 15px Geist;white-space:nowrap}
+#parts .head{position:absolute;right:28px;bottom:28px;text-align:right;opacity:0;transition:opacity .3s}
 #parts .head.on{opacity:1}
-#parts .head h3{font-size:clamp(26px,2.5vw,40px);margin-top:10px}
+#parts .head h3{font-size:clamp(44px,4.6vw,76px);margin-top:8px}
+#parts .head .it,#hero .it{color:var(--or);font-style:normal}
 
 /* ---------- about ---------- */
-#about{padding:18vh 0 14vh}
-#about .lab{grid-column:1/4}
-#about .body{grid-column:4/13}
-.stmt{font-weight:500;font-size:clamp(30px,3.9vw,60px);line-height:1.04;letter-spacing:-.035em;color:#b9b5ad}
+#about{padding:20vh 0 12vh}
+.stmt{font-size:clamp(46px,6.4vw,108px);color:#2a2a2e;max-width:1250px}
 .stmt .w{transition:color .4s var(--e)}
-.stmt .w.in{color:var(--ink)}
-.stmt .hl{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.02em}
-.spec{margin-top:70px;border-top:1px solid var(--ink);display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
-.spec div{display:grid;grid-template-columns:120px 1fr;gap:12px;border-bottom:1px solid var(--soft);padding:12px 0;font-size:15px}
-.spec div .m{padding-top:3px}
+.stmt .w.in{color:var(--text)}
+.stmt .w.in.hl{color:var(--or)}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:70px}
+.spec .hud{min-height:120px}
+.spec .hud b{display:block;font:500 17px/1.3 Geist;margin-top:4px}
 
 /* ---------- stack ---------- */
-#stack{padding:8vh 0}
-#stack .sec{grid-column:1/13;margin-bottom:34px}
-.tabs{grid-column:1/13;display:grid;grid-template-columns:3fr 4fr 5fr;column-gap:20px;align-items:start}
-.tabs ul{list-style:none;border-top:1px solid var(--ink);counter-reset:t}
-.tabs li button{counter-increment:t;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--soft);padding:12px 8px;font-weight:600;font-size:17px;letter-spacing:-.02em;cursor:pointer;display:flex;gap:14px;transition:background .2s,color .2s}
-.tabs li button::before{content:"0" counter(t);font:400 11px/2.1 "IBM Plex Mono";color:var(--mute)}
-.tabs li button:hover{background:var(--paper2)}
-.tabs li button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+#stack{padding:10vh 0}
+.tabs{display:grid;grid-template-columns:260px minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+.tabs ul{list-style:none;padding:8px}
+.tabs li button{width:100%;text-align:left;background:none;border:0;padding:10px 8px;font:500 15px "Geist Mono";cursor:pointer;color:var(--mute);display:flex;gap:10px;transition:color .2s,background .2s}
+.tabs li button::before{content:">";color:transparent}
+.tabs li button:hover{color:var(--text)}
+.tabs li button[aria-selected="true"]{color:var(--text);background:rgba(255,79,18,.1)}
 .tabs li button[aria-selected="true"]::before{color:var(--or)}
-.tcard{border:1px solid var(--ink);aspect-ratio:4/5;overflow:hidden;background:var(--paper2)}
+.tcard{padding:6px;aspect-ratio:4/3}
 .tcard img{width:100%;height:100%;object-fit:cover;object-position:top left;transition:opacity .3s var(--e)}
 .tcard img.out{opacity:0}
-.tinfo h2{font-size:clamp(48px,5.4vw,92px)}
-.tinfo>p{font-size:17px;line-height:1.45;margin:18px 0 14px;max-width:520px}
-.tinfo ul{list-style:none;display:flex;flex-wrap:wrap;margin-bottom:30px}
-.tinfo ul li{font:400 11.5px "IBM Plex Mono";text-transform:uppercase;color:var(--mute)}
-.tinfo ul li+li::before{content:"/";margin:0 8px;color:var(--soft)}
+.tinfo h2{font-family:Archivo,sans-serif;font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:.84;font-size:clamp(64px,7vw,120px)}
+.tinfo>p{color:#cfcfd4;font-size:16px;margin:16px 0 14px;max-width:520px}
+.tinfo ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:26px}
+.tinfo ul li{font:400 11px "Geist Mono";text-transform:uppercase;border:1px solid var(--line2);padding:4px 8px;color:var(--mute)}
 .sched{width:100%;border-collapse:collapse;font-size:15px}
-.sched caption{text-align:left;font:400 11.5px "IBM Plex Mono";text-transform:uppercase;padding-bottom:8px;border-bottom:1px solid var(--ink)}
-.sched td{border-bottom:1px solid var(--soft);padding:11px 0;vertical-align:top}
-.sched td:first-child{font:400 12px/1.9 "IBM Plex Mono";color:var(--mute);width:86px}
+.sched caption{text-align:left;font:400 11px "Geist Mono";text-transform:uppercase;color:var(--mute);padding-bottom:6px}
+.sched td{border-top:1px solid var(--line);padding:10px 0;vertical-align:top}
+.sched td:first-child{font:400 12px/1.9 "Geist Mono";color:var(--mute);width:84px}
 .sched a{font-weight:500}.sched a:hover{color:var(--or)}
-.sched .ai{font:500 10px "IBM Plex Mono";color:var(--or);margin-left:8px;vertical-align:1px}
-.sched .ai::before{content:"[";color:var(--mute)}.sched .ai::after{content:" built]";color:var(--mute)}
+.sched .ai{font:500 10px "Geist Mono";color:var(--or);margin-left:8px;border:1px solid rgba(255,79,18,.5);padding:1px 5px}
 .tinfo.swap{animation:swap .4s var(--e)}
-@keyframes swap{from{opacity:0}to{opacity:1}}
+@keyframes swap{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
 /* ---------- numbers ---------- */
 #nums{padding:6vh 0 12vh}
-.stats{grid-column:1/13;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
-.stat{padding:16px 16px 22px;border-left:1px solid var(--ink)}
-.stat:first-child{border-left:0;padding-left:0}
-.stat b{display:block;font-weight:700;font-size:clamp(60px,7.4vw,124px);letter-spacing:-.06em;line-height:.85;margin-top:40px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat b{display:block;font-size:clamp(90px,10vw,170px);margin-top:20px}
+.stat b em{font-style:normal;color:var(--or)}
 
-/* ---------- projects: WebGL hall on desktop (gallery3d.js), a list of cards otherwise ---------- */
-#gallery{position:relative;padding:8vh 0}
+/* ---------- projects: 3D ring on desktop (ring3d.js), a swipe row otherwise ---------- */
+#gallery{position:relative;padding:10vh 0}
 #gallery .stage{position:relative}
-#gallery .title{position:relative;z-index:2;pointer-events:none;margin-bottom:28px}
-#gallery .title .sec{grid-column:1/13}
-#gallery .title h2{grid-column:1/13;font-size:clamp(64px,10vw,170px);margin-top:20px}
-.room{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 24px 22px}
-.art{flex:0 0 clamp(260px,26vw,380px);scroll-snap-align:start;display:block;border-top:1px solid var(--ink)}
-.art img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;margin-top:10px;border:1px solid var(--soft)}
-.art span{display:flex;justify-content:space-between;gap:10px;padding:10px 0;font-weight:600;letter-spacing:-.02em;font-size:18px}
-.art span small{font:400 11px/2 "IBM Plex Mono";color:var(--mute);text-align:right}
-.art:hover span{color:var(--or)}
+#gallery .title{position:relative;z-index:2;pointer-events:none}
+.room{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 28px 22px}
+.art{flex:0 0 clamp(260px,26vw,380px);scroll-snap-align:start;display:block;padding:6px}
+.art img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top}
+.art span{display:block;padding:10px 4px 4px;font:600 17px Geist}
+.art span small{display:block;font:400 10.5px "Geist Mono";color:var(--mute);text-transform:uppercase;margin-top:2px}
 #gallery .gl-hint{display:none}
-.gl-gallery #gallery{height:460vh;padding:0}
+.gl-gallery #gallery{height:520vh;padding:0}
 .gl-gallery #gallery .stage{position:sticky;top:0;height:100vh;overflow:hidden}
-.gl-gallery #gallery .title{position:absolute;left:0;right:0;top:64px}
+.gl-gallery #gallery .title{position:absolute;left:0;right:0;top:80px}
 .gl-gallery #gallery .room{display:none}
-.gl-gallery #gallery .gl-hint{display:flex;justify-content:space-between;position:absolute;left:24px;right:24px;bottom:18px;z-index:2}
+.gl-gallery #gallery .gl-hint{display:flex;justify-content:space-between;align-items:end;position:absolute;left:28px;right:28px;bottom:28px;z-index:2}
+#ringNo{font-size:90px}
 #gal3d{position:absolute;inset:0;width:100%;height:100%;display:block}
 
 /* ---------- contact ---------- */
-#contact{padding:14vh 0 0}
-#contact .sec{grid-column:1/13}
-#contact h2{grid-column:1/13;font-size:clamp(64px,11.5vw,200px);margin:28px 0 46px}
-#contact .mail{grid-column:1/7;font-weight:600;font-size:clamp(22px,2.6vw,40px);letter-spacing:-.03em;align-self:start}
-#contact .mail .alt{margin-top:34px;display:grid;border-top:1px solid var(--ink)}
-#contact .mail .alt a{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--soft);font-size:16px;font-weight:500;letter-spacing:-.01em}
-#contact .mail .alt a:hover{color:var(--or)}
-#contact form{grid-column:8/13;display:grid;gap:22px}
-#contact label{display:block;color:var(--mute)}
-#contact input,#contact textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--ink);padding:8px 0;font-size:18px;outline:none;border-radius:0}
+#contact{padding:16vh 0 0}
+#contact h2{font-size:clamp(90px,15vw,260px)}
+#contact h2 span{color:var(--or)}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:50px;align-items:start}
+.contact .alt a{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line);font:500 16px Geist;transition:color .2s}
+.contact .alt a span{color:var(--mute)}
+.contact .alt a:hover{color:var(--or)}
+.contact .mailbig{display:block;font:500 clamp(22px,2.4vw,34px) Geist;letter-spacing:-.02em;margin-bottom:18px}
+#contact form{display:grid;gap:14px}
+#contact label{display:block;color:var(--mute);margin-bottom:4px}
+#contact input,#contact textarea{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--line2);padding:11px 12px;outline:none;border-radius:0}
 #contact input:focus,#contact textarea:focus{border-color:var(--or)}
-#contact textarea{min-height:96px;resize:vertical}
-#contact button{justify-self:start;background:var(--ink);color:var(--paper);border:0;padding:14px 22px;font-weight:600;font-size:15px;cursor:pointer;transition:background .2s}
-#contact button:hover{background:var(--or)}
-footer{margin-top:14vh;border-top:1px solid var(--ink);padding-top:12px;padding-bottom:16px}
-footer>*{grid-column:span 4}footer>*:last-child{text-align:right}
+#contact textarea{min-height:110px;resize:vertical}
+#contact button{background:var(--or);color:#000;border:0;padding:14px;font:600 14px "Geist Mono";text-transform:uppercase;letter-spacing:.06em;cursor:pointer;transition:filter .2s}
+#contact button:hover{filter:brightness(1.15)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:60px 28px 24px}
 
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--e),transform .7s var(--e)}
 .rv.in{opacity:1;transform:none}
 
 @media (min-width:901px) and (max-height:820px){
-  #kb{width:min(80vw,104vh);top:45%}#hero .meta p{display:none}
+  #intro .p2,#intro .p4{display:none}#kb{width:min(80vw,104vh)}
 }
 @media (max-width:900px){
-  .g{padding:0 16px;column-gap:12px}
-  nav>*{grid-column:span 6}nav .role,nav .clock{display:none}nav .links a:not(.hire){display:none}
-  #hero{height:420vh}
-  #hero .meta>div:nth-child(1){grid-column:1/13}#hero .meta>div:nth-child(2),#hero .meta>div:nth-child(3){display:none}
-  #hero .name{left:16px;right:16px}
-  #kb{width:118vw;top:47%}#hero .shadow{width:70vw}
-  .fig{display:none}
-  .c2,.c3,.c4,.c5{left:16px;top:auto;bottom:calc(var(--nh,11vw) + 4vh)}.c3{display:block}
+  .wrap{padding:0 16px}body{background-size:48px 48px}
+  nav{padding:14px 16px}nav .links a:not(.hire){display:none}
+  #hero{height:420vh}#hero .name{font-size:24vw;left:16px;right:16px;top:40%}
+  #kb{width:118vw;top:50%}
+  #intro .p2,#intro .p4,.reticle{display:none}#intro .p1{left:16px;top:70px;width:auto;right:16px}#intro .p3{left:16px;right:16px;bottom:16px;width:auto}
+  .c2,.c3,.c4,.c5{left:16px;top:auto;bottom:6vh}.c3{display:block}
   #parts{display:none}
-  #about .lab,#about .body{grid-column:1/13}#about .lab{margin-bottom:24px}
-  .spec{grid-template-columns:1fr}
-  .tabs{grid-template-columns:1fr;row-gap:22px}.tcard{aspect-ratio:16/10}
-  .stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0;padding-left:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--ink)}
+  .spec{grid-template-columns:1fr 1fr}
+  .tabs{grid-template-columns:1fr}.tabs ul{display:flex;overflow-x:auto}.tabs li button{white-space:nowrap}
+  .stats{grid-template-columns:1fr 1fr}
   .art{flex-basis:80vw}.room{padding:0 16px 22px}
-  #contact .mail,#contact form{grid-column:1/13}#contact form{margin-top:40px}
-  footer>*{grid-column:1/13}footer>*:last-child{text-align:left}
+  .contact{grid-template-columns:1fr}
+  footer{padding:40px 16px 20px}
 }
 </style>
 </head>
 <body>
-<div id="loader" role="status" aria-label="Loading"><div class="row m"><span>Ansar Gabit — portfolio</span><span>Taraz, KZ</span></div><div class="n" id="pct">000</div><div class="bar"><i id="bar"></i></div></div>
+<div id="loader" role="status" aria-label="Loading"><div class="hud"><div class="hd m"><span>Booting ansar.go</span><span class="mute">v8</span></div><div class="n big" id="pct">000</div><div class="bar"><i id="bar"></i></div></div></div>
 
-<nav id="nav" class="g" aria-label="Main">
-  <a class="name" href="#hero" aria-label="Ansar Gabit, back to top">Ansar Gabit</a>
-  <span class="role m mute">Full-stack developer</span>
-  <span class="clock m mute">Taraz, KZ — <span id="clock">--:--</span></span>
-  <div class="links"><a class="u" href="#stack">Stack</a><a class="u" href="#gallery">Projects</a><a class="hire u" href="#contact">Hire me</a></div>
+<nav id="nav" aria-label="Main">
+  <a class="name" href="#hero" aria-label="Ansar Gabit, back to top"><i></i>ansar.go</a>
+  <div class="links m"><a href="#stack">Stack</a><a href="#gallery">Projects</a><a class="hire" href="#contact">Hire me →</a></div>
 </nav>
 
 <main id="main">
 <!-- HERO: the keyboard plays as you scroll -->
 <section id="hero" aria-label="Introduction">
   <div class="stage">
-    <div class="meta g" id="intro">
-      <div><div class="m mute">(01) Index</div><p>Self-taught full-stack developer. APIs in Go and Node.js, interfaces in React.</p></div>
-      <div><div class="m mute">(02) Status</div><p><span class="dot"></span>Open to junior &amp; intern roles</p></div>
-      <div><div class="m mute">(03) Since</div><p>02.2026 — now</p></div>
-    </div>
-    <div class="shadow" aria-hidden="true"></div>
+    <h1 class="name big" id="bigname">Ansar Gabit</h1>
+    <div class="glow" aria-hidden="true"></div>
     <canvas id="kb" role="img" aria-label="A 3D mechanical keyboard. As you scroll, the ANSAR.GO keys lift, the keyboard separates into its layers, each labelled with part of my stack, then it reassembles and types."></canvas>
     <div id="parts" aria-hidden="true"></div>
-    <div class="fig m mute" id="fig1">Fig. 1 — ANSAR.GO 65% keyboard<br>Scroll to take it apart ↓</div>
-    <div class="cap c2" data-a=".14" data-b=".38"><div class="m mute">Step 01 — start</div><h3>Every project starts with a <span class="it">keystroke.</span></h3><p>Then a few thousand more.</p></div>
-    <div class="cap c3" data-a=".44" data-b=".74"><div class="m mute">Step 02 — exploded view</div><h3>Every layer is a <span class="it">skill.</span></h3><p>React · Node.js / Express · Go · Postgres · Docker</p></div>
-    <div class="cap c4" data-a=".76" data-b=".86"><div class="m mute">Step 03 — assemble</div><h3>Layer by layer, <span class="it">front to back.</span></h3><p>I like knowing how every part fits.</p></div>
-    <div class="cap c5" data-a=".88" data-b="1.01"><div class="m mute">Step 04 — ship</div><h3>Now let's build <span class="it">yours.</span></h3></div>
-    <h1 class="name" id="bigname">Ansar Gabit<span class="it">.</span></h1>
-    <div class="scrollhint" id="hint" hidden></div>
+    <div id="intro">
+      <div class="hud p1"><div class="hd m"><span>// profile</span><span class="mute">01</span></div>
+        <dl class="kv m"><dt class="mute">Name</dt><dd>Ansar Gabit</dd><dt class="mute">Role</dt><dd>Full-stack dev</dd><dt class="mute">Status</dt><dd><span class="blink"></span>Open to work</dd></dl></div>
+      <div class="hud p2"><div class="hd m"><span>// location</span><span class="mute">02</span></div>
+        <dl class="kv m"><dt class="mute">City</dt><dd>Taraz, KZ</dd><dt class="mute">Coord</dt><dd>42.90N 71.37E</dd><dt class="mute">Local</dt><dd id="clock">--:--</dd></dl></div>
+      <div class="hud p3"><div class="hd m"><span>// about</span><span class="mute">03</span></div><p>Self-taught. I build APIs in Go and Node.js and interfaces in React, then ship them.</p></div>
+      <div class="hud p4"><div class="hd m"><span>// stack load</span><span class="mute">04</span></div>
+        <div class="bars m"><div><span>Go</span><i><b style="width:90%"></b></i><span class="mute">90</span></div><div><span>Node/Express</span><i><b style="width:78%"></b></i><span class="mute">78</span></div><div><span>React</span><i><b style="width:80%"></b></i><span class="mute">80</span></div><div><span>Postgres</span><i><b style="width:70%"></b></i><span class="mute">70</span></div></div></div>
+      <span class="reticle" style="left:18%;top:30%"></span><span class="reticle" style="right:18%;top:30%"></span><span class="reticle" style="left:18%;bottom:24%"></span><span class="reticle" style="right:18%;bottom:24%"></span>
+    </div>
+    <div class="cap c2" data-a=".14" data-b=".38"><div class="m or">[ 01 / start ]</div><h3 class="big">Every project starts with a <span class="it">keystroke.</span></h3><p>Then a few thousand more.</p></div>
+    <div class="cap c3" data-a=".44" data-b=".74"><div class="m or">[ 02 / exploded view ]</div><h3 class="big">Every layer is a <span class="it">skill.</span></h3><p>React · Node.js / Express · Go · Postgres · Docker</p></div>
+    <div class="cap c4" data-a=".76" data-b=".86"><div class="m or">[ 03 / assemble ]</div><h3 class="big">Layer by layer, <span class="it">front to back.</span></h3><p>I like knowing how every part fits.</p></div>
+    <div class="cap c5" data-a=".88" data-b="1.01"><div class="m or">[ 04 / ship ]</div><h3 class="big">Now let's build <span class="it">yours.</span></h3></div>
+    <div id="hint" hidden></div><div id="fig1" hidden></div>
   </div>
 </section>
 
 <!-- ABOUT -->
 <section id="about" aria-label="About me">
-  <div class="g">
-    <div class="lab sec m">(A) About</div>
-    <div class="body sec">
-      <p class="stmt" id="stmt">I'm Ansar, a self-taught developer from <span class="hl">Kazakhstan.</span> I write Go and Node.js on the back, React on the front, and ship <span class="hl">real products</span> from an empty folder.</p>
-      <div class="spec">
-        <div class="rv"><span class="m mute">Name</span><span>Ansar Gabit</span></div>
-        <div class="rv"><span class="m mute">Based</span><span>Taraz, Kazakhstan (UTC+5)</span></div>
-        <div class="rv"><span class="m mute">Backend</span><span>Go, Node.js · Express</span></div>
-        <div class="rv"><span class="m mute">Frontend</span><span>React, TypeScript</span></div>
-        <div class="rv"><span class="m mute">Data</span><span>Postgres, pgx</span></div>
-        <div class="rv"><span class="m mute">Ship</span><span>Docker, Vercel, GitHub Actions</span></div>
-        <div class="rv"><span class="m mute">Next</span><span>WorldSkills 2026, web technologies</span></div>
-        <div class="rv"><span class="m mute">Honesty</span><span>Hand-coded and AI-built projects are labelled</span></div>
-      </div>
+  <div class="wrap">
+    <div class="m or" style="margin-bottom:24px">[ A / about ]</div>
+    <p class="stmt big" id="stmt">I'm Ansar, a self-taught developer from <span class="hl">Kazakhstan.</span> I write Go and Node.js on the back, React on the front, and ship <span class="hl">real products.</span></p>
+    <div class="spec">
+      <div class="hud rv"><div class="hd m"><span>Backend</span><span class="mute">01</span></div><b>Go · Node.js · Express</b></div>
+      <div class="hud rv"><div class="hd m"><span>Frontend</span><span class="mute">02</span></div><b>React · TypeScript</b></div>
+      <div class="hud rv"><div class="hd m"><span>Data / ship</span><span class="mute">03</span></div><b>Postgres · Docker · Vercel · CI</b></div>
+      <div class="hud rv"><div class="hd m"><span>Honest labels</span><span class="mute">04</span></div><b>Hand-coded and AI-built projects are marked</b></div>
     </div>
   </div>
 </section>
 
 <!-- STACK TABS -->
 <section id="stack" aria-label="My stack">
-  <div class="g">
-    <div class="sec sec-row m"><span>(B) Stack</span><span class="mute">What I build with</span></div>
+  <div class="wrap">
+    <div class="sec-t"><h2 class="big">Stack</h2><span class="m or">[ B / what I build with ]</span></div>
     <div class="tabs">
-      <ul role="tablist" aria-label="Stack" id="tablist"></ul>
-      <div class="tcard"><img id="tImg" alt="" decoding="async"></div>
+      <ul class="hud" role="tablist" aria-label="Stack" id="tablist"></ul>
+      <div class="hud tcard"><img id="tImg" alt="" decoding="async"></div>
       <div class="tinfo" id="tInfo" role="tabpanel" aria-live="polite"></div>
     </div>
   </div>
@@ -260,41 +260,43 @@ footer>*{grid-column:span 4}footer>*:last-child{text-align:right}
 
 <!-- NUMBERS -->
 <section id="nums" aria-label="By the numbers">
-  <div class="g">
+  <div class="wrap">
     <div class="stats">
-      <div class="stat rv"><span class="m mute">Contributions, 2026</span><b id="nContrib">339</b></div>
-      <div class="stat rv"><span class="m mute">Public repos</span><b id="nRepos">89</b></div>
-      <div class="stat rv"><span class="m mute">Months of code</span><b>10</b></div>
-      <div class="stat rv"><span class="m mute"><span class="dot"></span>WorldSkills</span><b>2026</b></div>
+      <div class="hud stat rv"><div class="hd m"><span>Contributions</span><span class="mute">2026</span></div><b class="big"><em id="nContrib">339</em></b></div>
+      <div class="hud stat rv"><div class="hd m"><span>Public repos</span><span class="mute">github</span></div><b class="big" id="nRepos">89</b></div>
+      <div class="hud stat rv"><div class="hd m"><span>Months of code</span><span class="mute">since 02.26</span></div><b class="big">10</b></div>
+      <div class="hud stat rv"><div class="hd m"><span>WorldSkills</span><span class="mute">web tech</span></div><b class="big">2026</b></div>
     </div>
   </div>
 </section>
 
-<!-- PROJECTS: walk a 3D hall -->
+<!-- PROJECTS: a 3D ring -->
 <section id="gallery" aria-label="Projects">
   <div class="stage">
-    <div class="title g"><div class="sec sec-row m"><span>(C) Projects</span><span class="mute">12 works · hand-coded + AI-built</span></div><h2>Selected <span class="it">work</span></h2></div>
+    <div class="title wrap"><div class="sec-t" style="margin-bottom:26px"><h2 class="big">Step into<br>the <span class="or">work</span></h2><span class="m or">[ C / 12 projects ]</span></div></div>
     <div class="room" id="room"></div>
-    <div class="gl-hint m"><span>Scroll to walk the hall</span><span>Click a project to open it</span></div>
+    <div class="gl-hint m"><span class="mute">Scroll to turn the ring · click a card to open it</span><span><span id="ringNo" class="big or">01</span><span class="mute"> / 12</span></span></div>
   </div>
 </section>
 
 <!-- CONTACT -->
 <section id="contact" aria-label="Contact">
-  <div class="g">
-    <div class="sec sec-row m"><span>(D) Contact</span><span class="mute">Replies within a day</span></div>
-    <h2>Let's work <span class="it">together.</span></h2>
-    <div class="mail"><a class="u" href="mailto:ansargabit99@gmail.com">ansargabit99@gmail.com</a>
-      <div class="alt"><a href="https://t.me/sumrakcode" target="_blank" rel="noopener">Telegram <span class="m mute">@sumrakcode ↗</span></a><a href="https://github.com/ansargabit-ctrl" target="_blank" rel="noopener">GitHub <span class="m mute">ansargabit-ctrl ↗</span></a><a href="https://instagram.com/sumrakdev" target="_blank" rel="noopener">Instagram <span class="m mute">@sumrakdev ↗</span></a><a href="assets/Ansar_Gabit_CV.pdf" download>CV <span class="m mute">PDF ↓</span></a></div>
+  <div class="wrap">
+    <div class="m or">[ D / contact ]</div>
+    <h2 class="big">Let's <span>build.</span></h2>
+    <div class="contact">
+      <div class="hud"><div class="hd m"><span>// channels</span><span class="mute">replies within a day</span></div>
+        <a class="mailbig" href="mailto:ansargabit99@gmail.com">ansargabit99@gmail.com</a>
+        <div class="alt"><a href="https://t.me/sumrakcode" target="_blank" rel="noopener">Telegram <span class="m">@sumrakcode ↗</span></a><a href="https://github.com/ansargabit-ctrl" target="_blank" rel="noopener">GitHub <span class="m">ansargabit-ctrl ↗</span></a><a href="https://instagram.com/sumrakdev" target="_blank" rel="noopener">Instagram <span class="m">@sumrakdev ↗</span></a><a href="assets/Ansar_Gabit_CV.pdf" download>CV <span class="m">PDF ↓</span></a></div></div>
+      <form id="form" class="hud"><div class="hd m"><span>// new message</span><span class="mute">mailto</span></div>
+        <div><label class="m" for="fName">Name</label><input id="fName" name="name" autocomplete="name" required></div>
+        <div><label class="m" for="fMail">E-mail</label><input id="fMail" name="email" type="email" autocomplete="email" required></div>
+        <div><label class="m" for="fMsg">Message</label><textarea id="fMsg" name="message" required></textarea></div>
+        <button type="submit">Send message →</button>
+      </form>
     </div>
-    <form id="form">
-      <div><label class="m" for="fName">Your name</label><input id="fName" name="name" autocomplete="name" required></div>
-      <div><label class="m" for="fMail">E-mail</label><input id="fMail" name="email" type="email" autocomplete="email" required></div>
-      <div><label class="m" for="fMsg">Message</label><textarea id="fMsg" name="message" required></textarea></div>
-      <button type="submit">Send message →</button>
-    </form>
   </div>
-  <footer class="g m"><span>© 2026 Ansar Gabit</span><span class="mute">Keyboard modelled &amp; rendered in Blender</span><a class="u" href="#hero">Back to top ↑</a></footer>
+  <footer class="m mute"><span>© 2026 Ansar Gabit · Taraz, KZ</span><span>Keyboard modelled &amp; rendered in Blender</span><a href="#hero">Back to top ↑</a></footer>
 </section>
 </main>
 <script>
@@ -338,14 +340,14 @@ setTimeout(finishLoader, 9000); // slow connections still get the page; missing 
 const PARTS = [["Keycaps", "React"], ["Switches", "Node.js · Express"], ["Plate", "Go"], ["Circuit board", "Postgres"], ["Case", "Docker · Vercel"]];
 let PTS = null; fetch("assets/kb/parts.json").then((r) => r.json()).then((d) => { PTS = d; lastShown = -1; kick(); }).catch(() => {});
 const partsEl = $("#parts");
-partsEl.innerHTML = '<div class="head"><div class="m mute">Fig. 2 — exploded view</div><h3>Every layer is a <span class="it">skill.</span></h3></div><svg aria-hidden="true">' + PARTS.map(() => '<line opacity="0"/><circle r="3.5" opacity="0"/>').join("") + "</svg>" +
+partsEl.innerHTML = '<div class="head"><div class="m or">[ 02 / exploded view ]</div><h3 class="big">Every layer is a <span class="it">skill.</span></h3></div><svg aria-hidden="true">' + PARTS.map(() => '<line opacity="0"/><circle r="3.5" opacity="0"/>').join("") + "</svg>" +
   PARTS.map(([n, t], i) => `<div class="pt"><small>${String(i + 1).padStart(2, "0")} — ${n}</small><b>${t}</b></div>`).join("");
 const pLines = $$("line", partsEl), pDots = $$("circle", partsEl), pLabels = $$(".pt", partsEl), pHead = $(".head", partsEl);
 function placeParts(fi) {
   if (!PTS || MOBILE) return;
   const r = kb.getBoundingClientRect(), pr = $("#hero .stage").getBoundingClientRect(), vis = fi >= 58 && fi <= 89;
   pHead.classList.toggle("on", vis);
-  const lx = 24 + 190; // labels sit in a column on the left, lines run to each layer
+  const lx = 28 + 190; // labels sit in a column on the left, lines run to each layer
   let prev = -1e9;
   PTS[fi].forEach(([fx, fy], k) => {
     const x = r.left - pr.left + r.width * fx, y = r.top - pr.top + r.height * fy;
@@ -353,12 +355,12 @@ function placeParts(fi) {
     const ok = vis && x > lx + 20;
     pLines[k].setAttribute("x1", x); pLines[k].setAttribute("y1", y); pLines[k].setAttribute("x2", lx + 12); pLines[k].setAttribute("y2", ly);
     pLines[k].setAttribute("opacity", ok ? 1 : 0); pDots[k].setAttribute("cx", x); pDots[k].setAttribute("cy", y); pDots[k].setAttribute("opacity", ok ? 1 : 0);
-    pLabels[k].classList.toggle("on", ok); pLabels[k].style.left = lx - 190 + "px"; pLabels[k].style.top = ly + "px";
+    pLabels[k].classList.toggle("on", ok); pLabels[k].style.left = lx - 190 - 12 + "px"; pLabels[k].style.top = ly + "px";
   });
 }
 
 /* ---------- scroll-driven work (one listener, one rAF) ---------- */
-const fig1 = $("#fig1"), hero = $("#hero"), caps = $$("#hero .cap"), nav = $("#nav"), hint = $("#hint"), intro = $("#intro");
+const bigname0 = 0, hero = $("#hero"), caps = $$("#hero .cap"), nav = $("#nav"), hint = $("#hint"), intro = $("#intro");
 let raf = 0, cur = 0, lastShown = -1;
 function heroP() { const r = hero.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); }
 function kick() { if (!raf) raf = requestAnimationFrame(tick); }
@@ -372,7 +374,7 @@ function tick() {
     const f = cur * (N - 1);
     drawFrame(f); placeParts(Math.round(f));
     const o = 1 - clamp((cur - 0.06) / 0.08);
-    intro.style.opacity = o.toFixed(3); fig1.style.opacity = o.toFixed(3); intro.style.transform = `translate3d(0,${((1 - o) * -40).toFixed(1)}px,0)`;
+    intro.style.opacity = o.toFixed(3); bigname.classList.toggle("lit", o > 0.5); intro.style.transform = `translate3d(0,${((1 - o) * -40).toFixed(1)}px,0)`;
     caps.forEach((c) => c.classList.toggle("on", cur >= +c.dataset.a && cur < +c.dataset.b));
     hint.style.opacity = cur > 0.02 ? 0 : 1;
   }
@@ -471,6 +473,6 @@ lz.onload = () => { if (MOBILE || !window.Lenis) return; const l = window.__leni
 document.head.appendChild(lz);
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}</script>
-<script type="module" src="assets/js/gallery3d.js"></script>
+<script type="module" src="assets/js/ring3d.js"></script>
 </body>
 </html>
