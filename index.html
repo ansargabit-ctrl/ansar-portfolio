@@ -127,27 +127,23 @@ nav .logo{font-size:28px;letter-spacing:.02em}
 .row b{font-size:clamp(44px,6vw,96px)}
 .row b em{font-style:normal;color:var(--neon)}
 
-/* ---------- gallery corridor ---------- */
-#gallery{position:relative;height:460vh}
-#gallery .stage{position:sticky;top:0;height:100vh;overflow:hidden;perspective:700px;perspective-origin:50% 48%}
-.room{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
-.wall,.floor,.ceil{position:absolute;transform-style:preserve-3d}
-.wall{top:calc(var(--H) / -2);height:var(--H);width:var(--L);background:var(--bg)}
-.wall.lw{left:calc(var(--W) / -2);transform-origin:0 50%;transform:rotateY(90deg)}
-.wall.rw{left:calc(var(--W) / 2);transform-origin:0 50%;transform:rotateY(90deg)}
-.floor,.ceil{left:calc(var(--W) / -2);width:var(--W);height:var(--L);background:var(--neon);transform-origin:50% 0}
-.floor{top:calc(var(--H) / 2);transform:rotateX(90deg)}
-.ceil{top:calc(var(--H) / -2);transform:rotateX(90deg);background:#169b16}
-.wall::before,.wall::after{content:"";position:absolute;left:0;right:0;height:16%;background:var(--neon)}
-.wall::before{top:0}.wall::after{bottom:0}
-.art{position:absolute;top:18%;height:64%;aspect-ratio:4/5;transform:translateZ(4px);display:block;border:6px solid var(--white);box-shadow:0 0 0 3px var(--neon);background:var(--bg2);overflow:hidden;transition:box-shadow .25s}
+/* ---------- gallery: WebGL corridor on desktop (gallery3d.js), a swipe row otherwise ---------- */
+#gallery{position:relative;padding:12vh 0 8vh}
+#gallery .stage{position:relative}
+#gallery .title{text-align:center;font-size:clamp(56px,8vw,130px);text-shadow:0 6px 0 rgba(0,0,0,.35);margin-bottom:34px;position:relative;z-index:2;pointer-events:none}
+.room{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 5vw 22px;scrollbar-color:var(--neon) transparent}
+.art{position:relative;flex:0 0 clamp(260px,26vw,380px);aspect-ratio:4/5;scroll-snap-align:center;display:block;border:6px solid var(--white);box-shadow:0 0 0 3px var(--neon);background:var(--bg2);overflow:hidden;transition:box-shadow .25s}
 .art img{width:100%;height:100%;object-fit:cover;object-position:top}
 .art span{position:absolute;left:0;right:0;bottom:0;padding:8px 10px;background:linear-gradient(transparent,rgba(10,8,24,.95));font:400 22px "Permanent Marker";color:var(--white)}
 .art span small{display:block;font:700 10px "Space Mono";color:var(--neon)}
 .art:hover{box-shadow:0 0 0 3px var(--neon),0 0 40px rgba(43,255,43,.6)}
-.back{position:absolute;left:calc(var(--W) / -2);top:calc(var(--H) / -2);width:var(--W);height:var(--H);background:var(--bg);display:grid;place-items:center;text-align:center}
-#gallery .title{position:absolute;left:0;right:0;top:8vh;text-align:center;z-index:2;font-size:clamp(56px,8vw,130px);pointer-events:none;text-shadow:0 6px 0 rgba(0,0,0,.35)}
-#gallery .gl-hint{position:absolute;left:0;right:0;bottom:4vh;text-align:center;z-index:2}
+#gallery .gl-hint{text-align:center;margin-top:10px}
+.gl-gallery #gallery{height:460vh;padding:0}
+.gl-gallery #gallery .stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.gl-gallery #gallery .title{position:absolute;left:0;right:0;top:8vh;margin:0}
+.gl-gallery #gallery .room{display:none}
+.gl-gallery #gallery .gl-hint{position:absolute;left:0;right:0;bottom:4vh;z-index:2}
+#gal3d{position:absolute;inset:0;width:100%;height:100%;display:block}
 
 /* ---------- contact ---------- */
 #contact{position:relative;padding:16vh 5vw 0;overflow:hidden}
@@ -173,6 +169,15 @@ footer .big{font:400 clamp(22px,2.4vw,34px) "Permanent Marker";width:100%}
 .rv{opacity:0;transform:translateY(30px);transition:opacity .9s var(--e),transform .9s var(--e)}
 .rv.in{opacity:1;transform:none}
 
+@media (min-width:901px) and (max-height:860px){
+  #hero h1{font-size:min(12.5vw,21vh);top:8vh}
+  .strip{top:60%;height:19vh}
+  #hero .cap h3{font-size:clamp(20px,3.4vh,30px)!important}
+  #hero .cap p{display:none}
+  .c1,.c2,.c5{bottom:2.5vh}.c4{top:20vh}
+  .scrollhint{display:none}
+  #parts .pt b{font-size:clamp(14px,2.4vh,20px)}
+}
 @media (max-width:900px){
   nav{grid-template-columns:auto 1fr;padding:14px 16px}nav .l{display:none}nav .r{gap:14px}nav .r .hide{display:none}nav .logo{font-size:22px}
   #hero{height:420vh}#hero h1{top:12vh;font-size:22vw}#can{height:70vh}
@@ -182,11 +187,7 @@ footer .big{font:400 clamp(22px,2.4vw,34px) "Permanent Marker";width:100%}
   #stack{padding:10vh 16px}.tabs{grid-template-columns:1fr}.tabs ul{display:flex;overflow-x:auto;border:0;gap:6px}.tabs li button{white-space:nowrap;border:1px solid rgba(255,255,255,.18);font-size:15px}
   .tcard{aspect-ratio:16/10}
   #nums{padding:6vh 16px 10vh}.row{flex-direction:column;align-items:center;gap:0}.row small{width:auto;text-align:center}
-  #gallery{height:auto}#gallery .stage{position:relative;height:auto;perspective:none;overflow:visible;padding:10vh 0 8vh}
-  #gallery .title{position:relative;top:0;margin-bottom:30px}#gallery .room{position:static;transform:none!important;width:auto;height:auto;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 20px}
-  .wall,.floor,.ceil,.back{display:contents}.floor,.ceil,.wall::before,.wall::after,.back{display:none}
-  .art{position:relative;top:auto;left:auto!important;height:auto;width:72vw;flex:0 0 72vw;scroll-snap-align:center;transform:none!important}
-  #gallery .gl-hint{position:relative;bottom:auto}
+  .art{flex-basis:72vw}
   #contact{padding:12vh 16px 0}#sprayhint,.scrollhint{display:none}
 }
 </style>
@@ -205,7 +206,7 @@ footer .big{font:400 clamp(22px,2.4vw,34px) "Permanent Marker";width:100%}
 <section id="hero" aria-label="Introduction">
   <div class="stage">
     <h1 class="mk">ANSAR<br>GABIT<span class="d">.</span></h1>
-    <div class="strip" aria-hidden="true"><svg viewBox="0 0 1000 200" preserveAspectRatio="none" id="stripSvg"></svg><div class="mq"><div id="mq">FULL-STACK ✦ GO ✦ REACT ✦ TYPESCRIPT ✦ POSTGRES ✦ NEXT.JS ✦ DOCKER ✦ CLAUDE CODE ✦ FULL-STACK ✦ GO ✦ REACT ✦ TYPESCRIPT ✦ POSTGRES ✦ NEXT.JS ✦ DOCKER ✦ CLAUDE CODE ✦</div></div></div>
+    <div class="strip" aria-hidden="true"><svg viewBox="0 0 1000 200" preserveAspectRatio="none" id="stripSvg"></svg><div class="mq"><div id="mq">FULL-STACK ✦ GO ✦ NODE.JS ✦ EXPRESS ✦ REACT ✦ POSTGRES ✦ DOCKER ✦ CLAUDE CODE ✦ FULL-STACK ✦ GO ✦ NODE.JS ✦ EXPRESS ✦ REACT ✦ POSTGRES ✦ DOCKER ✦ CLAUDE CODE ✦</div></div></div>
     <canvas id="can" role="img" aria-label="A 3D spray can tagged ANSAR.GO. It spins, pops its cap, comes apart and sprays paint as you scroll."></canvas>
     <div id="parts" aria-hidden="true"></div>
     <div class="cap c1" data-a="0" data-b=".24"><div class="lbl">| Full-stack developer · Taraz, KZ |</div><h3 class="mk">Self-taught.<br>Shipping since 2026.</h3><p>Go on the back, React on the front, AI in the workflow.</p></div>
@@ -318,7 +319,7 @@ function splat(x, y, r, color, parent, opts = {}) {
   el.innerHTML = `<g fill="${color}"><path d="${d} Z"/>${drops}${opts.drip ? drips : ""}</g>`;
   parent.appendChild(el);
 }
-splat("8vw", "30vh", 46, "#2bff2b", $("#hero .stage"), { drip: 1 });
+splat("42vw", "90vh", 34, "#2bff2b", $("#hero .stage"), { drip: 1 });
 splat("92vw", "62vh", 54, "#2bff2b", $("#hero .stage"), { drip: 1 });
 splat("86vw", "18vh", 22, "#d42fe0", $("#hero .stage"), { o: 0.8 });
 splat("14vw", "78vh", 18, "#2bff2b", $("#hero .stage"));
@@ -340,13 +341,11 @@ function nearest(i) { // the closest frame that's ready, looking both ways
   for (let k = 0; k < N; k++) { if (frames[i - k]) return i - k; if (frames[i + k]) return i + k; }
   return -1;
 }
-function drawFrame(f) { // f is fractional: blend frame i into i+1 for motion as smooth as video
-  const i = Math.floor(f), t = f - i, a = nearest(i), b = t > 0.02 && i + 1 < N && frames[i + 1] ? i + 1 : -1;
-  const key = a + ":" + (b < 0 ? 0 : Math.round(t * 20));
-  if (a < 0 || key === drawnKey) return; drawnKey = key;
+function drawFrame(f) { // one crisp frame (no cross-fading: blending two frames read as blur)
+  const a = nearest(Math.round(f));
+  if (a < 0 || a === drawnKey) return; drawnKey = a;
   cx.clearRect(0, 0, can.width, can.height);
-  cx.globalAlpha = 1; cx.drawImage(frames[a], 0, 0, can.width, can.height);
-  if (b >= 0) { cx.globalAlpha = t; cx.drawImage(frames[b], 0, 0, can.width, can.height); cx.globalAlpha = 1; }
+  cx.imageSmoothingQuality = "high"; cx.drawImage(frames[a], 0, 0, can.width, can.height);
 }
 let finishedLoader = false;
 const finishLoader = () => { if (finishedLoader) return; finishedLoader = true; sizeCan(); kick(); setTimeout(() => $("#loader").classList.add("done"), 250); };
@@ -368,7 +367,7 @@ async function loadOne(i) {
 setTimeout(finishLoader, 9000); // a very slow connection still gets the page; missing frames fill in as they arrive
 
 // exploded-view callouts: Blender exported each part's screen position for every frame (assets/can/parts.json)
-const PARTS = [["Nozzle", "React · Next.js"], ["Neck", "TypeScript"], ["Dome", "Go APIs"], ["Ball", "Postgres"], ["Base", "Docker · Vercel"]];
+const PARTS = [["Nozzle", "React"], ["Neck", "Node.js · Express"], ["Dome", "Go APIs"], ["Ball", "Postgres"], ["Base", "Docker · Vercel"]];
 let PTS = null; fetch("assets/can/parts.json").then((r) => r.json()).then((d) => { PTS = d; lastShown = -1; kick(); }).catch(() => {});
 const partsEl = $("#parts");
 partsEl.innerHTML = '<svg aria-hidden="true">' + PARTS.map(() => '<line x1="0" y1="0" x2="0" y2="0" opacity="0"/><circle r="4" opacity="0"/>').join("") + "</svg>" +
@@ -378,7 +377,7 @@ function placeParts(fi) {
   if (!PTS) return;
   const r = can.getBoundingClientRect(), pr = $("#hero .stage").getBoundingClientRect(), vis = fi >= 52 && fi <= 90;
   const used = [];
-  PTS[fi].forEach(([fx, fy], k) => {
+  PTS[fi].slice(0, PARTS.length).forEach(([fx, fy], k) => {
     const x = r.left - pr.left + r.width * fx, y = r.top - pr.top + r.height * fy;
     const ok = vis && fx > 0.02 && fx < 0.98 && fy > 0.03 && fy < 0.95;
     const right = fx >= 0.5 || k !== 3, lx = right ? r.right - pr.left + 30 : r.left - pr.left - 30;
@@ -393,9 +392,8 @@ function placeParts(fi) {
 /* ---------- scroll-driven work (one listener, one rAF) ---------- */
 const hero = $("#hero"), caps = $$("#hero .cap"), mq = $("#mq"), nav = $("#nav"), hint = $("#hint");
 const room = $("#room"), gal = $("#gallery");
-let raf = 0, cur = 0, gCur = 0, lastShown = -1;
+let raf = 0, cur = 0, lastShown = -1;
 function heroP() { const r = hero.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); }
-function galP() { const r = gal.getBoundingClientRect(); return { p: clamp(-r.top / (r.height - innerHeight)), vis: r.bottom > -200 && r.top < innerHeight + 200 }; }
 function kick() { if (!raf) raf = requestAnimationFrame(tick); }
 function tick() {
   raf = 0;
@@ -413,15 +411,13 @@ function tick() {
   }
   nav.classList.toggle("solid", target >= 1);
   let moving = cur !== target;
-  if (!MOBILE) { const g = galP(); if (g.vis) { gCur += (g.p - gCur) * 0.12; if (Math.abs(g.p - gCur) < 0.0003) gCur = g.p; else moving = true;
-      room.style.transform = `translate3d(0,0,${(gCur * (L - 900) + 420).toFixed(1)}px)`; } }
   if (moving) raf = requestAnimationFrame(tick);
 }
 
 /* ---------- gallery: a corridor of works, walked by scroll ---------- */
 const WORKS = [
   ["Geek Flea", "GO · HAND-CODED", "assets/work/geekflea.webp", "https://github.com/ansargabit-ctrl/geek-flea"],
-  ["Kiln", "NEXT.JS · BUILT WITH AI", "assets/work/kiln.webp", "case/kiln.html"],
+  ["Kiln", "E-SHOP · BUILT WITH AI", "assets/work/kiln.webp", "case/kiln.html"],
   ["Mini Threads", "REACT · HAND-CODED", "assets/work/mini.webp", "https://github.com/ansargabit-ctrl/mini-threads-or-instagram"],
   ["Talda", "HACKATHON · BUILT WITH AI", "assets/work/talda.webp", "case/talda.html"],
   ["Marketplace API", "EXPRESS · HAND-CODED", "assets/work/market.webp", "https://github.com/ansargabit-ctrl/greek-marketplace-api"],
@@ -433,19 +429,8 @@ const WORKS = [
   ["REST Countries", "REACT · HAND-CODED", "assets/work/countries.webp", "https://rest-countries-with-react-advanced.vercel.app"],
   ["Samgau Stroy", "CLIENT · BUILT WITH AI", "assets/work/samgay.webp", "https://samgay-stroy.vercel.app"],
 ];
-const W = 1300, H = 760, L = 5200;
-room.style.setProperty("--W", W + "px"); room.style.setProperty("--H", H + "px"); room.style.setProperty("--L", L + "px");
-const artHTML = (w, i, x) => `<a class="art" href="${w[3]}" ${w[3].startsWith("http") ? 'target="_blank" rel="noopener"' : ""} style="left:${x}px" aria-label="${w[0]} (${w[1].toLowerCase()})"><img loading="lazy" src="${w[2]}" alt=""><span>${w[0]}<small>${w[1]}</small></span></a>`;
-if (MOBILE) room.innerHTML = WORKS.map((w, i) => artHTML(w, i, 0)).join("");
-else {
-  const left = WORKS.filter((_, i) => i % 2 === 0), right = WORKS.filter((_, i) => i % 2 === 1), step = (L - 700) / left.length;
-  // walls run away from the viewer (negative z); the left wall's art faces right, the right wall's art faces left
-  room.innerHTML = `<div class="floor" style="transform:rotateX(-90deg)"></div>
-    <div class="ceil" style="transform:rotateX(-90deg)"></div>
-    <div class="wall lw" style="transform:rotateY(90deg)">${left.map((w, i) => artHTML(w, i, 300 + i * step)).join("")}</div>
-    <div class="wall rw" style="transform:rotateY(90deg) rotateY(180deg) translateX(-${L}px)">${right.map((w, i) => artHTML(w, i, L - 300 - (i + 1) * step + 80)).join("")}</div>
-    <div class="back" style="transform:translateZ(-${L}px)"><div><div class="mk" style="font-size:110px;color:#2bff2b">END OF<br>THE WALL</div><div class="lbl">more on github.com/ansargabit-ctrl</div></div></div>`;
-}
+window.PF_WORKS = WORKS;
+room.innerHTML = WORKS.map((w) => `<a class="art" href="${w[3]}" ${w[3].startsWith("http") ? 'target="_blank" rel="noopener"' : ""} aria-label="${w[0]} (${w[1].toLowerCase()})"><img loading="lazy" src="${w[2]}" alt=""><span>${w[0]}<small>${w[1]}</small></span></a>`).join("");
 addEventListener("scroll", kick, { passive: true });
 addEventListener("resize", () => { sizeCan(); lastShown = -1; kick(); });
 document.fonts.ready.then(() => { lastShown = -1; kick(); });
@@ -459,12 +444,12 @@ $$("#stmt .ln span").forEach((s, i) => (s.style.transitionDelay = i * 90 + "ms")
 const STACK = {
   "GO": { img: "assets/work/geekflea.webp", text: "Where I spend most of my time now. Plain net/http, pgx and Postgres — I switched from Node.js mid-project on purpose to learn it properly.", bullets: ["net/http routing", "JWT auth + middleware", "pgx connection pools", "GitHub Actions CI"],
     rows: [["10.2026", "Geek Flea — marketplace API", "https://github.com/ansargabit-ctrl/geek-flea"], ["09.2026", "Notes API — REST on pgx", "https://github.com/ansargabit-ctrl/notes-backend"], ["09.2026", "CRUD-go — three small services", "https://github.com/ansargabit-ctrl/CRUD-go"]] },
-  "TYPESCRIPT": { img: "assets/work/expense.webp", text: "Types on both ends: Express on the server, React on the client, one language for the whole app.", bullets: ["Express + TS APIs", "bcrypt + JWT", "Vite + React TS", "WorldSkills module practice"],
-    rows: [["09.2026", "Expense Tracker — full-stack TS", "https://github.com/ansargabit-ctrl/expense-tracker-full-stack"], ["10.2026", "WorldSkills 2026 prep — modules A–F", "https://github.com/ansargabit-ctrl/wsk-practice"], ["07.2026", "Samgau Stroy — client site", "https://samgay-stroy.vercel.app", 1]] },
-  "REACT": { img: "assets/work/mini.webp", text: "Interfaces that feel quick: routing, auth flows, feeds and forms, styled with Tailwind or plain CSS.", bullets: ["React Router", "auth-guarded pages", "Tailwind", "fetching + state"],
+  "NODE.JS": { img: "assets/work/market.webp", text: "Where my backend started: Express on Node.js — REST APIs with auth, roles and file uploads, before I moved to Go.", bullets: ["Express routing + middleware", "JWT + bcrypt auth", "multer uploads", "Swagger / OpenAPI"],
+    rows: [["04.2026", "Marketplace API — roles, moderation, uploads", "https://github.com/ansargabit-ctrl/greek-marketplace-api"], ["04.2026", "Mini Threads — Express + Postgres backend", "https://github.com/ansargabit-ctrl/mini-threads-or-instagram"], ["09.2026", "Expense Tracker — Express in TypeScript", "https://github.com/ansargabit-ctrl/expense-tracker-full-stack"]] },
+  "REACT": { img: "assets/work/countries.webp", text: "Interfaces that feel quick: routing, auth flows, feeds and forms, styled with Tailwind or plain CSS.", bullets: ["React Router", "auth-guarded pages", "Tailwind", "fetching + state"],
     rows: [["04.2026", "Mini Threads — feed, posts, follows", "https://github.com/ansargabit-ctrl/mini-threads-or-instagram"], ["04.2026", "REST Countries — add your own flag", "https://rest-countries-with-react-advanced.vercel.app"], ["09.2026", "Habit Talk — chat habit coach", "https://habit-tracker-frontend-rho-seven.vercel.app"]] },
-  "POSTGRES": { img: "assets/work/market.webp", text: "Schemas, constraints and transactions — the part that has to be right even when the UI isn't.", bullets: ["schema design", "transactions + row locks", "Neon serverless", "OpenAPI docs"],
-    rows: [["04.2026", "Marketplace API — roles, moderation, uploads", "https://github.com/ansargabit-ctrl/greek-marketplace-api"], ["11.2026", "Kiln — checkout that can't oversell", "case/kiln.html", 1], ["11.2026", "Talda — analytics on Postgres", "case/talda.html", 1]] },
+  "POSTGRES": { img: "assets/work/notes.webp", text: "Schemas, constraints and transactions — the part that has to be right even when the UI isn't.", bullets: ["schema design", "transactions + row locks", "Neon serverless", "OpenAPI docs"],
+    rows: [["09.2026", "Notes API — Go on pgx + Postgres", "https://github.com/ansargabit-ctrl/notes-backend"], ["11.2026", "Kiln — checkout that can't oversell", "case/kiln.html", 1], ["11.2026", "Talda — analytics on Postgres", "case/talda.html", 1]] },
   "AI TOOLS": { img: "assets/work/jarvis.webp", text: "I design the product and direct the build; Claude Code writes most of the code. Shipped fast, used by real people — and labelled honestly.", bullets: ["Claude Code", "Telegram bots", "local AI (Ollama)", "automation"],
     rows: [["2026", "Jarvis — my AI assistant on Telegram", "case/jarvis.html", 1], ["10.2026", "SmartStock — purchasing planner", "https://github.com/ansargabit-ctrl/smartstock-mvp", 1], ["09.2026", "Land Monitoring — bot + live map", "https://github.com/ansargabit-ctrl/lannd-monitoring-mvp", 1]] },
 };
@@ -475,7 +460,7 @@ function showTab(k, animate) {
   $$("button", tablist).forEach((b) => b.setAttribute("aria-selected", b.textContent === k));
   const swap = () => { tImg.src = s.img; tImg.alt = k + " project screenshot"; tImg.classList.remove("out"); };
   if (animate) { tImg.classList.add("out"); setTimeout(swap, 380); } else swap();
-  tSticker.textContent = k === "AI TOOLS" ? "AI" : k === "TYPESCRIPT" ? "TS" : k === "POSTGRES" ? "PG" : k;
+  tSticker.textContent = k === "AI TOOLS" ? "AI" : k === "NODE.JS" ? "JS" : k === "POSTGRES" ? "PG" : k;
   tInfo.innerHTML = `<h2 class="mk">${k.charAt(0) + k.slice(1).toLowerCase()}</h2><p>${s.text}</p><ul>${s.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>
     <table class="sched"><caption>Projects</caption>${s.rows.map(([d, t, h, ai]) => `<tr><td>${d}</td><td><a href="${h}" ${h.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>${t}</a>${ai ? '<span class="ai">AI</span>' : ""}</td></tr>`).join("")}</table>`;
   tInfo.classList.remove("swap"); void tInfo.offsetWidth; tInfo.classList.add("swap");
@@ -521,5 +506,7 @@ lz.onload = () => { if (MOBILE || !window.Lenis) return; const l = new Lenis({ l
   $$('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); l.scrollTo(a.getAttribute("href")); })); };
 document.head.appendChild(lz);
 </script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}</script>
+<script type="module" src="assets/js/gallery3d.js"></script>
 </body>
 </html>
