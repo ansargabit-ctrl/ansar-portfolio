@@ -1,6 +1,6 @@
-# ANSAR.GO — street edition
+# ansar.go — portfolio
 
-My portfolio as a street-art wall: a 3D spray can you scrub with the scrollbar, neon spray, torn paper and a gallery corridor you walk through.
+My portfolio: a dark, developer-style site built around a 3D mechanical keyboard you scrub with the scrollbar, plus a WebGL hall of projects you walk through.
 
 **Live:** https://ansar-portfolio-seven.vercel.app
 
@@ -8,12 +8,11 @@ My portfolio as a street-art wall: a 3D spray can you scrub with the scrollbar, 
 
 ## What's inside
 
-- **Scroll-scrubbed 3D hero** — a spray can tagged `ANSAR.GO`, modelled and rendered in Blender (120 frames). Scrolling plays it like video: it spins, pops its cap, comes apart into an exploded view and sprays neon paint. Blender also exported every part's screen position per frame, so the labels (Go APIs, TypeScript, React, Postgres, Docker) track the parts exactly.
+- **Scroll-scrubbed 3D hero** — a 65% mechanical keyboard with `ANSAR.GO` keycaps, modelled and rendered in Blender (120 frames). Scrolling plays it like video: the keys lift, the board separates into layers (keycaps, switches, plate, circuit board, case), reassembles and types. Blender also exported each layer's screen position per frame, so the labels (React, Node.js · Express, Go, Postgres, Docker · Vercel) track the layers exactly.
 - **Statement** — big staggered type with neon wet-paint words.
 - **Stack tabs** — Go / TypeScript / React / Postgres / AI tools, each with real projects and dates.
 - **Gallery of works** — a CSS 3D corridor you walk through by scrolling, projects hung on the walls (hand-coded and built-with-AI labelled honestly).
 - **Contact** — a neon form that opens your mail app, plus Telegram and GitHub.
-- **Hold the mouse anywhere to spray paint.**
 
 ## Stack
 

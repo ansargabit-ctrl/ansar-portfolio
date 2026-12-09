@@ -6,7 +6,7 @@ const stage = document.querySelector("#gallery .stage"), section = document.getE
 const WORKS = window.PF_WORKS || [];
 if (stage && WORKS.length && matchMedia("(min-width:901px)").matches) {
   const start = () => { try { init(); } catch (e) { console.warn("gallery 3d off:", e); } };
-  (document.fonts ? Promise.race([document.fonts.load('64px "Permanent Marker"'), new Promise((r) => setTimeout(r, 2500))]) : Promise.resolve()).then(start);
+  (document.fonts ? Promise.race([document.fonts.load('600 64px "Inter Tight"'), new Promise((r) => setTimeout(r, 2500))]) : Promise.resolve()).then(start);
 }
 
 function init() {
@@ -15,17 +15,17 @@ function init() {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(1.5, devicePixelRatio || 1));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  const BG = 0x120d2b, NEON = 0x2bff2b;
-  const scene = new THREE.Scene(); scene.background = new THREE.Color(BG); scene.fog = new THREE.Fog(BG, 14, 46);
+  const BG = 0x0a0a0b, NEON = 0xcfff4a;
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(BG); scene.fog = new THREE.Fog(BG, 12, 44);
   const cam = new THREE.PerspectiveCamera(58, 1, 0.1, 120);
 
   const W = 11, H = 6.4, L = 64;
   const plane = (w, h, color) => new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color }));
-  const floor = plane(W, L, NEON); floor.rotation.x = -Math.PI / 2; floor.position.set(0, -H / 2, -L / 2 + 4); scene.add(floor);
-  const ceil = plane(W, L, 0x16a016); ceil.rotation.x = Math.PI / 2; ceil.position.set(0, H / 2, -L / 2 + 4); scene.add(ceil);
+  const floor = plane(W, L, 0x141416); floor.rotation.x = -Math.PI / 2; floor.position.set(0, -H / 2, -L / 2 + 4); scene.add(floor);
+  const ceil = plane(W, L, 0x0e0e10); ceil.rotation.x = Math.PI / 2; ceil.position.set(0, H / 2, -L / 2 + 4); scene.add(ceil);
   [-1, 1].forEach((s) => {
-    const wall = plane(L, H, BG); wall.rotation.y = -s * Math.PI / 2; wall.position.set(s * W / 2, 0, -L / 2 + 4); scene.add(wall);
-    [H / 2 - 0.45, -H / 2 + 0.45].forEach((y) => { const band = plane(L, 0.9, NEON); band.rotation.y = -s * Math.PI / 2; band.position.set(s * (W / 2 - 0.01), y, -L / 2 + 4); scene.add(band); });
+    const wall = plane(L, H, 0x111113); wall.rotation.y = -s * Math.PI / 2; wall.position.set(s * W / 2, 0, -L / 2 + 4); scene.add(wall);
+    [H / 2 - 0.3, -H / 2 + 0.3].forEach((y) => { const band = plane(L, 0.05, NEON); band.rotation.y = -s * Math.PI / 2; band.position.set(s * (W / 2 - 0.01), y, -L / 2 + 4); scene.add(band); });
   });
 
   // text on a canvas texture (marker font)
@@ -42,18 +42,19 @@ function init() {
     const side = i % 2 === 0 ? -1 : 1, z = -4 - Math.floor(i / 2) * step - (side > 0 ? step / 2 : 0);
     const g = new THREE.Group(); g.position.set(side * (W / 2 - 0.06), 0.25, z); g.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2; scene.add(g);
     const PW = 3.6, PH = 2.6;
-    const frame = plane(PW + 0.3, PH + 0.3, 0xf4f3ef); frame.position.z = 0.005; g.add(frame);
-    const glow = plane(PW + 0.46, PH + 0.46, NEON); glow.position.z = 0; g.add(glow);
+    const frame = plane(PW + 0.12, PH + 0.12, 0x2a2a2e); frame.position.z = 0.005; g.add(frame);
+    const glow = plane(PW + 0.2, PH + 0.2, NEON); glow.visible = false; glow.position.z = 0; g.add(glow);
     const pic = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH), new THREE.MeshBasicMaterial({ color: 0x0b0820 })); pic.position.z = 0.012; g.add(pic);
     loader.load(w[2], (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
       const ia = t.image.width / t.image.height, pa = PW / PH; // cover, anchored to the top
       if (ia > pa) { t.repeat.set(pa / ia, 1); t.offset.set((1 - pa / ia) / 2, 0); } else { t.repeat.set(1, ia / pa); t.offset.set(0, 1 - ia / pa); }
-      pic.material = new THREE.MeshBasicMaterial({ map: t }); dirty = true; });
-    const label = new THREE.Mesh(new THREE.PlaneGeometry(PW, 0.82), new THREE.MeshBasicMaterial({ map: textTex([[w[0], '64px "Permanent Marker"', "#f4f3ef", 62], [w[1], 'bold 26px "Space Mono", monospace', "#2bff2b", 132]], 1024, 230), transparent: true }));
+      pic.material = new THREE.MeshBasicMaterial({ map: t }); dirty = true;
+      idle(() => renderer.initTexture(t)); }); // upload to the GPU now, not on the first frame you see
+    const label = new THREE.Mesh(new THREE.PlaneGeometry(PW, 0.82), new THREE.MeshBasicMaterial({ map: textTex([[w[0], '600 62px "Inter Tight"', "#ededee", 62], [w[1], '400 26px "JetBrains Mono", monospace', "#8b8b94", 134]], 1024, 230), transparent: true }));
     label.position.set(0, -PH / 2 - 0.62, 0.012); g.add(label);
     pic.userData = { i, g, glow }; hits.push(pic); pieces.push({ g, glow, lift: 0, target: 0 });
   });
-  const back = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: textTex([["END OF", '170px "Permanent Marker"', "#2bff2b", 300], ["THE WALL", '170px "Permanent Marker"', "#2bff2b", 470], ["more on github.com/ansargabit-ctrl", 'bold 34px "Space Mono", monospace', "#a7a3c2", 600]], 1600, 900, { align: "center", bg: "#120d2b" }) }));
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: textTex([["That's the hall.", '600 150px "Inter Tight"', "#ededee", 360], ["more on github.com/ansargabit-ctrl →", '400 40px "JetBrains Mono", monospace', "#cfff4a", 520]], 1600, 900, { align: "center", bg: "#111113" }) }));
   back.position.set(0, 0, -L + 4.02); scene.add(back);
 
   // ---------- size, scroll glide, hover, click ----------
@@ -83,7 +84,7 @@ function init() {
     const dg = gT - g; g += dg * (window.__lenis ? 1 : 0.35); if (Math.abs(dg) < 0.0002) g = gT; else moving = true;
     sx += (mx - sx) * 0.08; sy += (my - sy) * 0.08; if (Math.abs(mx - sx) + Math.abs(my - sy) > 0.001) moving = true;
     pieces.forEach((p) => { const d = p.target - p.lift; if (Math.abs(d) > 0.001) { p.lift += d * 0.18; moving = true; } else p.lift = p.target;
-      p.g.scale.setScalar(1 + p.lift * 0.06); p.glow.scale.setScalar(1 + p.lift * 0.08); });
+      p.g.scale.setScalar(1 + p.lift * 0.06); p.glow.visible = p.lift > 0.02; });
     const z = 6 - g * (L - 14);
     cam.position.set(sx * 0.35, 0.2 + sy * 0.2, z); cam.lookAt(sx * 1.6, 0.1 + sy * 0.8, z - 10);
     renderer.render(scene, cam); dirty = false;
@@ -93,4 +94,6 @@ function init() {
     dirty = true; kick();
   });
   size();
+  idle(() => { renderer.compile(scene, cam); renderer.render(scene, cam); }); // warm up shaders before the hall is on screen
 }
+function idle(fn) { (window.requestIdleCallback || ((f) => setTimeout(f, 60)))(fn, { timeout: 1500 }); }
