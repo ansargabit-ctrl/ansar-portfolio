@@ -150,7 +150,7 @@ nav .links a{transition:color .2s}nav .links a:hover{color:var(--or)}
 .art span{display:block;padding:10px 4px 4px;font:600 17px Geist}
 .art span small{display:block;font:400 10.5px "Geist Mono";color:var(--mute);text-transform:uppercase;margin-top:2px}
 #gallery .gl-hint{display:none}
-.gl-gallery #gallery{height:520vh;padding:0}
+.gl-gallery #gallery{height:820vh;padding:0}
 .gl-gallery #gallery .stage{position:sticky;top:0;height:100vh;overflow:hidden}
 .gl-gallery #gallery .title{position:absolute;left:0;right:0;top:80px}
 .gl-gallery #gallery .room{display:none}
@@ -348,7 +348,7 @@ nav .links .hire{padding:9px 16px 11px;min-width:0}
   <div class="stage">
     <div class="title wrap"><h2 class="big">Step into<br>the <span class="or">work</span></h2></div>
     <div class="room" id="room"></div>
-    <div class="gl-hint"><span class="mute">Keep scrolling to turn the ring. Click a project to open it.</span><span><span id="ringNo" class="big">01</span><span class="mute"> / 12</span></span></div>
+    <div class="gl-hint"><span class="mute">Keep scrolling to turn the ring. Click a project to open it.</span><span><span id="ringNo" class="big">01</span><span class="mute" id="ringTot"> / 12</span></span></div>
   </div>
 </section>
 
@@ -458,19 +458,27 @@ function tick() {
 /* ---------- projects ---------- */
 const WORKS = [
   ["Geek Flea", "GO · HAND-CODED", "assets/work/geekflea.webp", "https://github.com/ansargabit-ctrl/geek-flea"],
+  ["Go Auth", "GO · HAND-CODED", "assets/work/goauth.webp", "https://github.com/ansargabit-ctrl/auth"],
+  ["Habit Tracker API", "EXPRESS TS · HAND-CODED", "assets/work/habits.webp", "https://github.com/ansargabit-ctrl/habit-tracker-backend"],
   ["Kiln", "E-SHOP · BUILT WITH AI", "assets/work/kiln.webp", "case/kiln.html"],
   ["Mini Threads", "REACT · HAND-CODED", "assets/work/mini.webp", "https://github.com/ansargabit-ctrl/mini-threads-or-instagram"],
+  ["CRUD in Go", "GO · HAND-CODED", "assets/work/crudgo.webp", "https://github.com/ansargabit-ctrl/CRUD-go"],
   ["Talda", "HACKATHON · BUILT WITH AI", "assets/work/talda.webp", "case/talda.html"],
   ["Marketplace API", "EXPRESS · HAND-CODED", "assets/work/market.webp", "https://github.com/ansargabit-ctrl/greek-marketplace-api"],
+  ["Auth System", "EXPRESS · HAND-CODED", "assets/work/authsys.webp", "https://github.com/ansargabit-ctrl/auth-login-system-fullstack"],
   ["SmartStock", "PYTHON · BUILT WITH AI", "assets/work/smartstock.webp", "https://github.com/ansargabit-ctrl/smartstock-mvp"],
   ["Notes", "GO + REACT · HAND-CODED", "assets/work/notes.webp", "https://github.com/ansargabit-ctrl/notes-backend"],
+  ["Shopping List API", "EXPRESS TS · HAND-CODED", "assets/work/shoplist.webp", "https://github.com/ansargabit-ctrl/shooping-list-baackend"],
   ["Jarvis", "AI ASSISTANT · BUILT WITH AI", "assets/work/jarvis.webp", "case/jarvis.html"],
   ["Expense Tracker", "REACT TS · HAND-CODED", "assets/work/expense.webp", "https://github.com/ansargabit-ctrl/expense-tracker-full-stack"],
+  ["Gym Portal", "EXPRESS SSR · HAND-CODED", "assets/work/gym.webp", "https://github.com/ansargabit-ctrl/ssr-portal"],
   ["Land Monitoring", "TELEGRAM · BUILT WITH AI", "assets/work/land.webp", "https://github.com/ansargabit-ctrl/lannd-monitoring-mvp"],
+  ["Backend Roadmap", "NODE · HAND-CODED", "assets/work/roadmap.webp", "https://github.com/ansargabit-ctrl/BackendRoadmap"],
   ["REST Countries", "REACT · HAND-CODED", "assets/work/countries.webp", "https://rest-countries-with-react-advanced.vercel.app"],
   ["Samgau Stroy", "CLIENT · BUILT WITH AI", "assets/work/samgay.webp", "https://samgay-stroy.vercel.app"],
 ];
 window.PF_WORKS = WORKS;
+$("#ringTot").textContent = " / " + WORKS.length;
 $("#room").innerHTML = WORKS.map((w) => `<a class="art" href="${w[3]}" ${w[3].startsWith("http") ? 'target="_blank" rel="noopener"' : ""} aria-label="${w[0]} (${w[1].toLowerCase()})"><img loading="lazy" decoding="async" src="${w[2]}" alt=""><span>${w[0]}<small>${w[1]}</small></span></a>`).join("");
 addEventListener("scroll", kick, { passive: true });
 addEventListener("resize", () => { sizeKb(); lastShown = -1; kick(); });

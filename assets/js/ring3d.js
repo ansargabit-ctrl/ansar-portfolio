@@ -17,7 +17,7 @@ function init() {
   renderer.setPixelRatio(Math.min(1.5, devicePixelRatio || 1)); renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x06070a, 8, 17);
   const cam = new THREE.PerspectiveCamera(46, 1, 0.1, 60);
-  const ORANGE = 0x3d66ff, R = 9, STEP = 0.48, PW = 3.6, PH = 2.25; // covers are 16:10 — same ratio, nothing cropped
+  const ORANGE = 0x3d66ff, R = 9, STEP = 0.48, PW = 3.6, PH = 2.25, RISE = 0.32; // covers are 16:10 — same ratio, nothing cropped
 
   function textTex(lines, w, h) {
     const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d");
@@ -27,8 +27,8 @@ function init() {
   const ring = new THREE.Group(); ring.position.y = -0.75; scene.add(ring);
   const loader = new THREE.TextureLoader(), hits = [], cards = [];
   WORKS.forEach((w, i) => {
-    const a = -i * STEP, g = new THREE.Group();
-    g.position.set(Math.sin(a) * R, 0, -Math.cos(a) * R); g.lookAt(0, 0, 0); ring.add(g);
+    const a = i * STEP, g = new THREE.Group();
+    g.position.set(Math.sin(a) * R, -i * RISE, -Math.cos(a) * R); g.lookAt(0, -i * RISE, 0); ring.add(g); // slow spiral: no overlap after a full turn
     const pic = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH), new THREE.MeshBasicMaterial({ color: 0x121520 })); g.add(pic);
     const edge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(PW + 0.08, PH + 0.08)), new THREE.LineBasicMaterial({ color: 0x4a5168 })); edge.position.z = 0.002; g.add(edge);
     loader.load(w[2], (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
@@ -68,7 +68,7 @@ function init() {
     sx += (mx - sx) * 0.08; sy += (my - sy) * 0.08; if (Math.abs(mx - sx) + Math.abs(my - sy) > 0.001) moving = true;
     cards.forEach((c) => { const k = c.target - c.lift; if (Math.abs(k) > 0.001) { c.lift += k * 0.18; moving = true; } else c.lift = c.target;
       c.g.scale.setScalar(1 + c.lift * 0.07); c.edge.material.color.setHex(c.lift > 0.3 ? ORANGE : 0x4a5168); });
-    ring.rotation.y = rot;
+    ring.rotation.y = rot; ring.position.y = -0.75 + (rot / STEP) * RISE;
     if (counter) counter.textContent = String(Math.round(rot / STEP) + 1).padStart(2, "0");
     cam.position.set(sx * 0.4, 0.25 + sy * 0.25, 0); cam.lookAt(sx * 0.8, 0.1 + sy * 0.4, -10);
     renderer.render(scene, cam);
