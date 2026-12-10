@@ -17,7 +17,7 @@ function init() {
   renderer.setPixelRatio(Math.min(1.5, devicePixelRatio || 1)); renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x06070a, 8, 17);
   const cam = new THREE.PerspectiveCamera(46, 1, 0.1, 60);
-  const ORANGE = 0x3d66ff, R = 9, STEP = 0.46, PW = 3.4, PH = 2.3;
+  const ORANGE = 0x3d66ff, R = 9, STEP = 0.48, PW = 3.6, PH = 2.25; // covers are 16:10 — same ratio, nothing cropped
 
   function textTex(lines, w, h) {
     const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d");

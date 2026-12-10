@@ -215,7 +215,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
 .facts p{color:#c9cdd8;font-size:16px}.facts b{display:block;color:#fff;font-weight:600;margin-bottom:6px}
 .sec-h{font-size:clamp(70px,10vw,170px);margin-bottom:40px}
 .tabs ul{padding:0;border-top:1px solid var(--line2)}
-.tabs li button{font:500 18px Geist;padding:14px 0;border-bottom:1px solid var(--line);background:none!important}
+.tabs li button{font:500 18px Geist;padding:14px 0;border-bottom:1px solid var(--line)}
 .tabs li button::before{display:none}
 .tabs li button[aria-selected="true"]{color:#fff;box-shadow:inset 3px 0 0 var(--or);padding-left:14px}
 .tcard{padding:0}
@@ -240,6 +240,44 @@ footer{font-size:13px}
   .facts{grid-template-columns:1fr 1fr;gap:24px}.stats{gap:24px}
   .tabs li button{padding:10px 14px}
 }
+
+/* ---------- keycaps: the hero keyboard carried through the page ---------- */
+.key{--kc:#e9ecf2;--ks:#9aa1b2;--kt:#0b0d12;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:64px;padding:12px 18px 14px;border:0;border-radius:9px;cursor:pointer;
+  background:linear-gradient(180deg,#fff 0%,var(--kc) 60%,#d9dde6 100%);color:var(--kt)!important;font:600 14px Geist;letter-spacing:-.01em;
+  box-shadow:0 5px 0 var(--ks),0 6px 14px rgba(0,0,0,.45),inset 0 -2px 0 rgba(0,0,0,.06);transform:translateY(0);transition:transform .09s ease-out,box-shadow .09s ease-out,background .2s}
+.key:hover{transform:translateY(1px);box-shadow:0 4px 0 var(--ks),0 5px 12px rgba(0,0,0,.45)}
+.key:active,.key.down{transform:translateY(4px);box-shadow:0 1px 0 var(--ks),0 2px 6px rgba(0,0,0,.45)}
+.key.blue,.tabs li button.key[aria-selected="true"]{--kc:#3d66ff;--ks:#1a2f99;--kt:#fff;background:linear-gradient(180deg,#5c80ff 0%,#3d66ff 60%,#2f55ea 100%)}
+nav .links .hire{padding:9px 16px 11px;min-width:0}
+.enter{justify-self:start;min-width:220px;padding:16px 26px 18px;font-size:16px;justify-content:space-between}
+.enter span{font-size:20px;line-height:1}
+
+/* about rises over the keyboard as it finishes typing */
+#about{position:relative;z-index:2;margin-top:-55vh;padding-top:34vh;background:linear-gradient(180deg,rgba(6,7,10,0) 0,rgba(6,7,10,.94) 30vh)}
+
+/* the outlined stack band crosses from about into stack */
+.band{position:relative;z-index:1;overflow:hidden;margin:-4vh 0 -6vh;pointer-events:none}
+.band div{white-space:nowrap;font-size:clamp(110px,15vw,260px);color:transparent;-webkit-text-stroke:1px rgba(120,150,255,.35);will-change:transform}
+
+/* stack: keycap row on top, screenshot + details below */
+.stack-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:34px}
+.stack-head .sec-h{margin:0}
+.stack-head p{max-width:300px;text-align:right}
+.stack-head p b{display:inline-block;min-width:22px;padding:1px 6px 2px;border-radius:5px;background:#1a1e29;color:#fff;font:600 12px Geist;text-align:center;box-shadow:0 2px 0 #0c0e14}
+.tabs{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px}
+.tabs ul{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;border:0;padding:6px 0 10px}
+.tabs li button.key{width:auto;min-width:96px;padding:14px 22px 16px;font:600 15px Geist;border:0;color:var(--kt)!important;background:linear-gradient(180deg,#fff 0%,var(--kc) 60%,#d9dde6 100%)}
+.tabs li button.key[aria-selected="true"]{transform:translateY(4px);box-shadow:0 1px 0 var(--ks),0 2px 6px rgba(0,0,0,.45);padding-left:22px}
+.tabs li button.key[data-k]::after{content:attr(data-k);position:absolute;left:8px;top:5px;font:500 10px Geist;opacity:.5}
+.tcard{aspect-ratio:16/10;border:1px solid var(--line2)}
+.tcard img{object-position:center}
+.art img{aspect-ratio:16/10;object-position:center}
+@media (max-width:900px){
+  #about{margin-top:-30vh;padding-top:22vh}
+  .stack-head{flex-direction:column;align-items:start}.stack-head p{text-align:left}
+  .tabs{grid-template-columns:1fr}.tabs ul{flex-wrap:nowrap;overflow-x:auto;padding-bottom:14px}
+  .tabs li button.key{min-width:84px;padding:12px 16px 14px}
+}
 </style>
 </head>
 <body>
@@ -247,7 +285,7 @@ footer{font-size:13px}
 
 <nav id="nav" aria-label="Main">
   <a class="name" href="#hero" aria-label="Ansar Gabit, back to top"><i></i>ansar.go</a>
-  <div class="links"><a href="#stack">Stack</a><a href="#gallery">Projects</a><a class="hire btn" href="#contact">Hire me <i>→</i></a></div>
+  <div class="links"><a href="#stack">Stack</a><a href="#gallery">Projects</a><a class="hire key" href="#contact">Hire me</a></div>
 </nav>
 
 <main id="main">
@@ -283,9 +321,11 @@ footer{font-size:13px}
   </div>
 </section>
 
+<div class="band" aria-hidden="true"><div id="band" class="big">Go / Node.js / Express / React / Postgres / Docker / Go / Node.js / Express / React / Postgres / Docker /</div></div>
+
 <section id="stack" aria-label="My stack">
   <div class="wrap">
-    <h2 class="big sec-h">Stack</h2>
+    <div class="stack-head"><h2 class="big sec-h">Stack</h2><p class="mute">Press a key, or type <b>G</b> <b>N</b> <b>R</b> <b>P</b> <b>A</b> on your keyboard.</p></div>
     <div class="tabs">
       <ul role="tablist" aria-label="Stack" id="tablist"></ul>
       <div class="tcard"><img id="tImg" alt="" decoding="async"></div>
@@ -326,7 +366,7 @@ footer{font-size:13px}
         <div><label for="fName">Your name</label><input id="fName" name="name" autocomplete="name" required></div>
         <div><label for="fMail">E-mail</label><input id="fMail" name="email" type="email" autocomplete="email" required></div>
         <div><label for="fMsg">What are we building?</label><textarea id="fMsg" name="message" required></textarea></div>
-        <button type="submit" class="btn">Send message <i>→</i></button>
+        <button type="submit" class="key enter">Send <span>↵</span></button>
       </form>
     </div>
   </div>
@@ -466,7 +506,7 @@ const STACK = {
     rows: [["2026", "Jarvis — my AI assistant on Telegram", "case/jarvis.html", 1], ["10.2026", "SmartStock — purchasing planner", "https://github.com/ansargabit-ctrl/smartstock-mvp", 1], ["09.2026", "Land Monitoring — bot + live map", "https://github.com/ansargabit-ctrl/lannd-monitoring-mvp", 1]] },
 };
 const tablist = $("#tablist"), tImg = $("#tImg"), tInfo = $("#tInfo");
-tablist.innerHTML = Object.keys(STACK).map((k, i) => `<li role="presentation"><button role="tab" id="tab${i}" aria-selected="${i === 0}" aria-controls="tInfo">${k}</button></li>`).join("");
+tablist.innerHTML = Object.keys(STACK).map((k, i) => `<li role="presentation"><button class="key" data-k="${k[0]}" role="tab" id="tab${i}" aria-selected="${i === 0}" aria-controls="tInfo">${k}</button></li>`).join("");
 function showTab(k, animate) {
   const s = STACK[k];
   $$("button", tablist).forEach((b) => b.setAttribute("aria-selected", b.textContent === k));
@@ -481,6 +521,11 @@ tablist.addEventListener("keydown", (e) => { const bs = $$("button", tablist), i
   const n = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0; if (!n) return;
   e.preventDefault(); const b = bs[(i + n + bs.length) % bs.length]; b.focus(); showTab(b.textContent, true); });
 showTab("GO", false);
+addEventListener("keydown", (e) => { // type G, N, R, P or A to press that key
+  if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  const b = $$("button", tablist).find((x) => x.dataset.k === e.key.toUpperCase()); if (!b) return;
+  b.classList.add("down"); setTimeout(() => b.classList.remove("down"), 140); showTab(b.textContent, true);
+});
 /* ---------- live numbers from GitHub ---------- */
 fetch("assets/data/github.json").then((r) => r.json()).then((d) => { $("#nContrib").textContent = d.total; $("#nRepos").textContent = d.repos; }).catch(() => {});
 fetch("https://api.github.com/users/ansargabit-ctrl").then((r) => (r.ok ? r.json() : null)).then((u) => { if (u && u.public_repos) $("#nRepos").textContent = u.public_repos; }).catch(() => {});
@@ -499,6 +544,12 @@ function fitName() { bigname.style.fontSize = "15vw"; const rg = document.create
 fitName(); document.fonts.ready.then(fitName); addEventListener("resize", fitName);
 const clock = () => { $("#clock").textContent = new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Almaty", hour: "2-digit", minute: "2-digit" }); };
 clock(); setInterval(clock, 20000);
+
+/* ---------- outlined stack band slides with scroll ---------- */
+(() => { const band = $("#band"); let br = 0;
+  const move = () => { br = 0; const r = band.parentNode.getBoundingClientRect(); if (r.bottom < -100 || r.top > innerHeight + 100) return;
+    band.style.transform = `translate3d(${(-(innerHeight - r.top) * 0.45).toFixed(1)}px,0,0)`; };
+  addEventListener("scroll", () => { if (!br) br = requestAnimationFrame(move); }, { passive: true }); move(); })();
 
 /* ---------- smooth scrolling (desktop) ---------- */
 const lz = document.createElement("script"); lz.src = "https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js";
